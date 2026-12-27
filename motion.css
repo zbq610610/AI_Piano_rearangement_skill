@@ -1,0 +1,287 @@
+/* ==========================================================================
+   琴稿 · endfield-ui — motion layer
+   --------------------------------------------------------------------------
+   只负责动效：不改文案、数据、路由或试听逻辑。所有时长和曲线复用
+   style.css 里的 --motion-*-est token；只动 opacity / transform / clip-path /
+   background-size / 颜色。系统开启「减少动态效果」时全部停用。
+   ========================================================================== */
+
+@keyframes ef-rise-in {
+  from { opacity: 0; transform: translateY(var(--motion-shift-est)); }
+}
+@keyframes ef-copy-in {
+  from { opacity: 0; transform: translateY(calc(var(--motion-shift-est) * .75)); }
+}
+@keyframes ef-wipe-in {
+  from { opacity: 0; clip-path: inset(0 100% 0 0); transform: translateX(calc(var(--motion-shift-est) * -1)); }
+  to { opacity: 1; clip-path: inset(-15% -5% -15% -5%); transform: none; }
+}
+@keyframes ef-title-in {
+  from { opacity: 0; clip-path: inset(0 100% 0 0); transform: translateY(calc(var(--motion-shift-est) * .5)); }
+  to { opacity: 1; clip-path: inset(-20% -10% -20% -10%); transform: none; }
+}
+@keyframes ef-art-in {
+  from { opacity: 0; clip-path: inset(0 0 0 100%); transform: translateX(calc(var(--motion-shift-est) * 2)); }
+  to { opacity: 1; clip-path: inset(-25% -20% -25% -20%); transform: none; }
+}
+@keyframes ef-stop-settle {
+  from { opacity: 0; transform: translate(var(--motion-shift-est), calc(var(--motion-shift-est) * -1)) rotate(-110deg) scale(.5); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ef-logo-unfold {
+  from { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateY(calc(var(--motion-shift-est) * -.5)); }
+  to { opacity: 1; clip-path: inset(-10%); transform: none; }
+}
+@keyframes ef-sheet-in {
+  from { opacity: 0; transform: translateY(calc(var(--motion-shift-est) * 2)); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ef-shutter-open {
+  from { transform: scaleY(1); }
+  to { transform: scaleY(0); }
+}
+@keyframes ef-count-tick {
+  from { opacity: .2; transform: translateX(calc(var(--motion-shift-est) * -.5)); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes ef-staff-in {
+  from { opacity: 0; clip-path: inset(0 100% 0 0); }
+  to { opacity: 1; clip-path: inset(-30px -30px -30px -30px); }
+}
+@keyframes ef-note-hit {
+  from { transform: translateY(calc(var(--motion-shift-est) * -.25)); }
+  to { transform: translateY(0); }
+}
+@keyframes ef-cursor-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes ef-sheen {
+  from { transform: translateX(-120%); }
+  to { transform: translateX(120%); }
+}
+@keyframes ef-dots-breathe {
+  from { opacity: .34; }
+  to { opacity: .82; }
+}
+@keyframes ef-watermark-drift {
+  from { transform: translateX(calc(var(--motion-shift-est) * -2)); }
+  to { transform: translateX(calc(var(--motion-shift-est) * 2)); }
+}
+@keyframes ef-hatch-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes ef-bar-grow {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+@keyframes ef-tick-in {
+  from { opacity: 0; transform: scale(0); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes ef-button-signal {
+  0%, 100% { opacity: .58; }
+  45% { opacity: 1; }
+}
+@keyframes ef-caret-breathe {
+  0%, 100% { opacity: 1; }
+  55% { opacity: .45; }
+}
+
+/* --------------------------------------------------------------------------
+   0. 全站仪表：滚动进度轨、换页机械帘
+   -------------------------------------------------------------------------- */
+.motion-progress {
+  position: fixed;
+  inset: 3px 0 auto 0;
+  z-index: 1001;
+  height: 2px;
+  background: var(--color-accent-yellow);
+  box-shadow: 0 0 10px rgba(255, 239, 1, .38);
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.motion-shutter {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  visibility: hidden;
+  pointer-events: none;
+}
+.motion-shutter > i {
+  display: block;
+  background: var(--piano-bg);
+  box-shadow: inset -1px 0 0 #242425;
+  transform: scaleY(0);
+  transform-origin: center top;
+  will-change: transform;
+}
+.motion-shutter.is-running { visibility: visible; }
+.motion-shutter.is-running > i { animation: ef-shutter-open var(--motion-dur-enter-est) var(--motion-ease-enter-est) both; }
+.motion-shutter.is-running > i:nth-child(2) { animation-delay: var(--motion-stagger-est); }
+.motion-shutter.is-running > i:nth-child(3) { animation-delay: calc(var(--motion-stagger-est) * 2); }
+
+/* --------------------------------------------------------------------------
+   1. 进入页面：页头、导航、首屏主视觉
+   -------------------------------------------------------------------------- */
+.motion-ready .brand { animation: ef-rise-in var(--motion-dur-enter-est) var(--motion-ease-enter-est) both; }
+.motion-ready .brand svg { animation: ef-logo-unfold var(--motion-dur-stage-est) var(--motion-ease-enter-est) both; }
+.motion-ready nav a { animation: ef-rise-in var(--motion-dur-enter-est) var(--motion-ease-enter-est) both; }
+.motion-ready nav a:nth-child(1) { animation-delay: calc(var(--motion-stagger-est) * 1); }
+.motion-ready nav a:nth-child(2) { animation-delay: calc(var(--motion-stagger-est) * 2); }
+.motion-ready nav a:nth-child(3) { animation-delay: calc(var(--motion-stagger-est) * 3); }
+.motion-ready nav a:nth-child(4) { animation-delay: calc(var(--motion-stagger-est) * 4); }
+.motion-ready nav a:nth-child(5) { animation-delay: calc(var(--motion-stagger-est) * 5); }
+.motion-ready nav a:nth-child(6) { animation-delay: calc(var(--motion-stagger-est) * 6); }
+.motion-ready .git { animation: ef-rise-in var(--motion-dur-enter-est) var(--motion-ease-enter-est) both; animation-delay: calc(var(--motion-stagger-est) * 6); }
+
+/* 悬停：未选中的导航先长出一段较短的预览线；选中项始终是全长。 */
+@media (hover: hover) {
+  .motion-ready nav a::after { opacity: .75; transition: transform var(--motion-dur-enter-est) var(--motion-ease-enter-est), opacity var(--motion-dur-respond-est) var(--motion-ease-enter-est); }
+  .motion-ready nav a:hover::after { transform: scaleX(.55); opacity: 1; }
+  .motion-ready nav a.on::after, .motion-ready nav a.on:hover::after { transform: scaleX(1); opacity: 1; }
+}
+
+.motion-ready .kicker { animation: ef-wipe-in var(--motion-dur-enter-est) var(--motion-ease-enter-est) both; }
+.motion-ready .kicker::before { animation: ef-caret-breathe calc(var(--motion-dur-stage-est) * 3) var(--motion-ease-enter-est) infinite alternate; }
+
+.motion-ready .hero h1,
+.motion-ready .intro h1,
+.motion-ready .sheet h1 { animation: ef-title-in var(--motion-dur-stage-est) var(--motion-ease-enter-est) both; }
+
+.motion-ready .hero h1 em {
+  animation: ef-stop-settle var(--motion-dur-stage-est) var(--motion-ease-enter-est) both;
+  animation-delay: calc(var(--motion-dur-enter-est) + var(--motion-stagger-est));
+}
+
+.motion-ready .hero .lead,
+.motion-ready .intro p { animation: ef-copy-in var(--motion-dur-enter-est) var(--motion-ease-enter-est) both; animation-delay: calc(var(--motion-stagger-est) * 2); }
+
+.motion-ready .hero .actions { animation: ef-rise-in var(--motion-dur-enter-est) var(--motion-ease-enter-est) both; animation-delay: calc(var(--motion-stagger-est) * 3); }
+.motion-ready .hero img { animation: ef-art-in var(--motion-dur-stage-est) var(--motion-ease-enter-est) both; animation-delay: var(--motion-stagger-est); }
+
+/* 首屏的两处持续动效都很轻：大字标缓慢摆动，局部点阵像仪表灯呼吸。 */
+.motion-ready .hero::before { animation: ef-watermark-drift calc(var(--motion-dur-stage-est) * 20) linear infinite alternate; }
+.motion-ready .hero::after,
+.motion-ready .intro::after { animation: ef-dots-breathe calc(var(--motion-dur-stage-est) * 4) var(--motion-ease-enter-est) infinite alternate; }
+
+.motion-ready .titlebar { animation: ef-copy-in var(--motion-dur-enter-est) var(--motion-ease-enter-est) both; animation-delay: calc(var(--motion-dur-enter-est) + var(--motion-stagger-est)); }
+.motion-ready .titlebar h2::before { animation: ef-tick-in var(--motion-dur-enter-est) var(--motion-ease-enter-est) both; animation-delay: calc(var(--motion-dur-enter-est) + var(--motion-stagger-est) * 2); }
+
+/* 主按钮里的装饰线在悬停时短暂点亮，回应已有的一整块淡黑推入。 */
+@media (hover: hover) {
+  .motion-ready .btn:hover::before { animation: ef-button-signal var(--motion-dur-enter-est) var(--motion-ease-enter-est); }
+}
+
+/* --------------------------------------------------------------------------
+   2. 列表：首屏前八条依次入场；更靠后的条目在滚入视野时再启动。
+      搜索、筛选、排序重绘的条目不带 data-motion，因此不会重播。
+   -------------------------------------------------------------------------- */
+.motion-ready [data-motion="enter"] {
+  animation: ef-rise-in var(--motion-dur-list-in-est) var(--motion-ease-enter-est) both;
+  animation-delay: calc(var(--motion-dur-enter-est) + var(--i, 0) * var(--motion-stagger-est));
+}
+
+.motion-ready [data-reveal]:not(.is-inview) { opacity: 0; transform: translateY(var(--motion-shift-est)); }
+.motion-ready [data-reveal].is-inview {
+  animation: ef-rise-in var(--motion-dur-list-in-est) var(--motion-ease-enter-est) both;
+  animation-delay: calc(var(--i, 0) * var(--motion-stagger-est));
+}
+
+/* 悬停时一道很淡的光擦过行面，与左侧黄竖条、编号变色同时发生。 */
+@media (hover: hover) {
+  .motion-ready .row::after,
+  .motion-ready #books .book::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(105deg, transparent 28%, rgba(255, 255, 255, .1) 50%, transparent 72%);
+    transform: translateX(-120%);
+  }
+  .motion-ready .row:hover::after,
+  .motion-ready .row:focus-visible::after,
+  .motion-ready #books .book:hover::after,
+  .motion-ready #books .book:focus-visible::after { animation: ef-sheen var(--motion-dur-enter-est) var(--motion-ease-enter-est); }
+}
+
+/* 首页下部的两张入口卡：顶边白条在悬停时向右长出，左缘黄条同时落下。 */
+.motion-ready .lower > a::before { transform-origin: left center; transition: transform var(--motion-dur-exit-est) var(--motion-ease-exit-est); }
+@media (hover: hover) {
+  .motion-ready .lower > a:hover::before,
+  .motion-ready .lower > a:focus-visible::before { transform: scaleX(1.65); transition-duration: var(--motion-dur-enter-est); transition-timing-function: var(--motion-ease-enter-est); }
+}
+
+/* --------------------------------------------------------------------------
+   3. 筛选面板、计划表
+   -------------------------------------------------------------------------- */
+.motion-ready .filters { animation: ef-rise-in var(--motion-dur-enter-est) var(--motion-ease-enter-est) both; animation-delay: calc(var(--motion-stagger-est) * 3); }
+.motion-ready .filters + .desc,
+.motion-ready .filters + #lessonCount { animation: ef-copy-in var(--motion-dur-enter-est) var(--motion-ease-enter-est) both; animation-delay: calc(var(--motion-stagger-est) * 4); }
+.motion-ready .empty { animation: ef-copy-in var(--motion-dur-enter-est) var(--motion-ease-enter-est) both; }
+.motion-ready .filters + .desc.is-ticking,
+.motion-ready .filters + #lessonCount.is-ticking { animation: ef-count-tick var(--motion-dur-enter-est) var(--motion-ease-enter-est) both; }
+
+.motion-ready .studyLink { animation: ef-rise-in var(--motion-dur-enter-est) var(--motion-ease-enter-est) both; animation-delay: calc(var(--motion-stagger-est) * 3); }
+.motion-ready .plan > .eyebrow::before { transform: scaleY(0); transform-origin: center top; }
+.motion-ready .plan.is-inview > .eyebrow::before { animation: ef-bar-grow var(--motion-dur-small-est) var(--motion-ease-enter-est) both; animation-delay: calc(var(--i, 0) * var(--motion-stagger-est) + var(--motion-dur-respond-est)); }
+
+/* --------------------------------------------------------------------------
+   4. 阅读页：纸面推入，标题擦亮，斜纹带展开，分节逐段随滚动出现
+   -------------------------------------------------------------------------- */
+.motion-ready .sheet { animation: ef-sheet-in var(--motion-dur-enter-est) var(--motion-ease-enter-est) both; }
+.motion-ready .sheet > .back { animation: ef-copy-in var(--motion-dur-enter-est) var(--motion-ease-enter-est) both; }
+.motion-ready .sheet > .eyebrow { animation: ef-copy-in var(--motion-dur-enter-est) var(--motion-ease-enter-est) both; animation-delay: var(--motion-stagger-est); }
+.motion-ready .sheet > .eyebrow::after { transform-origin: left center; animation: ef-hatch-grow var(--motion-dur-stage-est) var(--motion-ease-enter-est) both; animation-delay: calc(var(--motion-stagger-est) * 2); }
+.motion-ready .sheet > .muted { animation: ef-copy-in var(--motion-dur-enter-est) var(--motion-ease-enter-est) both; animation-delay: calc(var(--motion-stagger-est) * 2); }
+
+/* 标题前的小黄条只在分节真正进入视野时长出。 */
+.motion-ready .sheet > h2::before,
+.motion-ready .sheet > section h2::before { transform: scaleY(0); transform-origin: center top; }
+.motion-ready .sheet > h2.is-inview::before,
+.motion-ready .sheet > section.is-inview h2::before { animation: ef-bar-grow var(--motion-dur-small-est) var(--motion-ease-enter-est) both; animation-delay: calc(var(--i, 0) * var(--motion-stagger-est) + var(--motion-dur-respond-est)); }
+.motion-ready .sheet > section.is-inview .take strong { animation: ef-rise-in var(--motion-dur-enter-est) var(--motion-ease-enter-est) both; animation-delay: calc(var(--motion-stagger-est) * 6); }
+
+/* 折叠的听辨表：打开后表体和说明依次入场。 */
+.motion-ready .ear[open] > p { animation: ef-copy-in var(--motion-dur-enter-est) var(--motion-ease-enter-est) both; }
+.motion-ready .ear[open] > div { animation: ef-copy-in var(--motion-dur-enter-est) var(--motion-ease-enter-est) both; animation-delay: var(--motion-stagger-est); }
+
+/* --------------------------------------------------------------------------
+   5. 试听室：谱纸从左擦开，制谱机逐拍写出音符；播放时每个触键有极短的落笔
+   -------------------------------------------------------------------------- */
+.motion-ready .lab .intro h1::after { transform-origin: left center; animation: ef-hatch-grow var(--motion-dur-stage-est) var(--motion-ease-enter-est) both; animation-delay: calc(var(--motion-stagger-est) * 2); }
+
+.motion-ready .options button { animation: ef-rise-in var(--motion-dur-enter-est) var(--motion-ease-enter-est) both; transition-property: background-size, color, border-color, background-color; transition-duration: var(--motion-dur-exit-est), var(--motion-dur-respond-est), var(--motion-dur-respond-est), var(--motion-dur-respond-est); transition-timing-function: var(--motion-ease-exit-est), var(--motion-ease-enter-est), var(--motion-ease-enter-est), var(--motion-ease-enter-est); }
+.motion-ready .options button:hover { transition-duration: var(--motion-dur-enter-est), var(--motion-dur-respond-est), var(--motion-dur-respond-est), var(--motion-dur-respond-est); }
+.motion-ready .options button:nth-child(1) { animation-delay: calc(var(--motion-stagger-est) * 2); }
+.motion-ready .options button:nth-child(2) { animation-delay: calc(var(--motion-stagger-est) * 3); }
+.motion-ready .options button:nth-child(3) { animation-delay: calc(var(--motion-stagger-est) * 4); }
+
+.motion-ready .staff { animation: ef-staff-in var(--motion-dur-stage-est) var(--motion-ease-enter-est) both; animation-delay: calc(var(--motion-dur-enter-est) - var(--motion-stagger-est)); }
+.motion-ready .scoreInfo { animation: ef-rise-in var(--motion-dur-enter-est) var(--motion-ease-enter-est) both; animation-delay: calc(var(--motion-dur-stage-est) + var(--motion-stagger-est) * 2); }
+.motion-ready .lab #explain { animation: ef-copy-in var(--motion-dur-enter-est) var(--motion-ease-enter-est) both; animation-delay: calc(var(--motion-dur-stage-est) + var(--motion-stagger-est) * 3); }
+.motion-ready .lab #explain.is-refreshing { animation: ef-copy-in var(--motion-dur-enter-est) var(--motion-ease-enter-est) both; }
+.motion-ready .lab > .muted { animation: ef-copy-in var(--motion-dur-enter-est) var(--motion-ease-enter-est) both; animation-delay: calc(var(--motion-dur-stage-est) + var(--motion-stagger-est) * 4); }
+.motion-ready .lab > .actions { animation: ef-rise-in var(--motion-dur-enter-est) var(--motion-ease-enter-est) both; animation-delay: calc(var(--motion-dur-stage-est) + var(--motion-stagger-est) * 5); }
+
+.motion-ready .staff #cursor.bar { animation: ef-cursor-in var(--motion-dur-enter-est) var(--motion-ease-enter-est); }
+.motion-ready .staff .playing { animation: ef-note-hit var(--motion-dur-respond-est) var(--motion-ease-enter-est); }
+
+/* --------------------------------------------------------------------------
+   6. 减少动态效果：最后加载的这份 motion.css 也要显式全部停用。
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after, ::backdrop { animation: none !important; transition: none !important; }
+  .motion-progress, .motion-shutter { display: none !important; }
+  .motion-ready [data-reveal]:not(.is-inview) { opacity: 1; transform: none; }
+  .motion-ready .sheet > h2::before,
+  .motion-ready .sheet > section h2::before,
+  .motion-ready .plan > .eyebrow::before { transform: none; }
+}
