@@ -199,5 +199,7 @@ const reading = [
 ["Lal · 勋伯格 Op.19 第 2 首中的和声性质","https://mtosmt.org/issues/mto.24.30.1/mto.24.30.1.lal.html"],
 ["音阶与音集合","https://openmusictheory.github.io/scales2"],
 ["Rothstein · 肖邦降 A 大调前奏曲中的弹性速度","https://www.mtosmt.org/issues/mto.05.11.1/mto.05.11.1.rothstein.html"],
-["Goebl 与 Parncutt · 和弦中的响度与起音","https://www.epos.uni-osnabrueck.de/books/k/klww003/pdfs/201_Goebl_Proc.pdf#page=1"]
+["Goebl 与 Parncutt · 和弦中的响度与起音","https://www.epos.uni-osnabrueck.de/books/k/klww003/pdfs/201_Goebl_Proc.pdf#page=1"],
+["Witek 等 · 多声部、乐器和拍位如何影响切分感（摘要）","https://research.birmingham.ac.uk/en/publications/effects-of-polyphonic-context-instrumentation-and-metrical-locati/"],
+["Hove 等 · 高低声部的时间偏差与跟拍（摘要）","https://pubmed.ncbi.nlm.nih.gov/24982142/"]
 ];
