@@ -201,5 +201,10 @@ const reading = [
 ["Rothstein · 肖邦降 A 大调前奏曲中的弹性速度","https://www.mtosmt.org/issues/mto.05.11.1/mto.05.11.1.rothstein.html"],
 ["Goebl 与 Parncutt · 和弦中的响度与起音","https://www.epos.uni-osnabrueck.de/books/k/klww003/pdfs/201_Goebl_Proc.pdf#page=1"],
 ["Witek 等 · 多声部、乐器和拍位如何影响切分感（摘要）","https://research.birmingham.ac.uk/en/publications/effects-of-polyphonic-context-instrumentation-and-metrical-locati/"],
-["Hove 等 · 高低声部的时间偏差与跟拍（摘要）","https://pubmed.ncbi.nlm.nih.gov/24982142/"]
+["Hove 等 · 高低声部的时间偏差与跟拍（摘要）","https://pubmed.ncbi.nlm.nih.gov/24982142/"],
+["Schwitzgebel · 流行音乐中的织体变化与段落预期","https://www.mtosmt.org/issues/mto.25.31.1/mto.25.31.1.schwitzgebel.html"],
+["Davis · 巴赫无伴奏弦乐中的隐伏复调与切分感","https://mtosmt.org/issues/mto.11.17.1/mto.11.17.1.davis.html"],
+["Stroud · 副歌之后，收尾还是继续推向高潮？","https://www.mtosmt.org/issues/mto.22.28.2/mto.22.28.2.stroud.html"],
+["Huguet · 贝多芬奏鸣回旋曲中最后一次回归的位置","https://mtosmt.org/issues/mto.24.30.3/mto.24.30.3.huguet.php"],
+["Hiu-Wah Au · 勃拉姆斯《舒曼主题变奏曲》Op. 23 的调性与全曲组织（表 1）","https://theory.esm.rochester.edu/integral/wp-content/uploads/2019/06/INTEGRAL_25_au.pdf"]
 ];
