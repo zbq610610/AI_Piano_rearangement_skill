@@ -213,5 +213,16 @@ const reading = [
 ["Repp · 旋律中时值与力度变化的可察觉性（摘要）","https://pubmed.ncbi.nlm.nih.gov/8539097/"],
 ["Ithaca College · 八度与十二度可逆对位，巴赫第九首创意曲","https://musictech.ithaca.edu/MusicTech/Form/Handouts/DblCpt.html"],
 ["荷兰巴赫协会 · BWV 878 赋格的五个阶段","https://www.bachvereniging.nl/en/bwv/bwv-878"],
-["UCSB · 巴赫第一首与第八首创意曲中的可逆对位","https://rothfarb.faculty.music.ucsb.edu/courses/103/invertible-cpt.html"]
+["UCSB · 巴赫第一首与第八首创意曲中的可逆对位","https://rothfarb.faculty.music.ucsb.edu/courses/103/invertible-cpt.html"],
+["Lehmann · 花式对位与挂留的装饰性解决，图 82","https://www.gutenberg.org/files/16342/16342-h/16342-h.htm"],
+["Braunschweig · 和弦中的不协和音，例 29、30、42","https://mtosmt.org/issues/mto.23.29.4/mto.23.29.4.braunschweig.html"],
+["Hutchinson 与 Poon · 莫扎特 K.279 的句尾，例 17–20","https://www.mtosmt.org/issues/mto.22.28.2/mto.22.28.2.hutchinsonpoon.html"],
+["Repp · 贝多芬 Op.31 第三首小步舞曲的十九份演奏（摘要）","https://pubmed.ncbi.nlm.nih.gov/2212286/"],
+["Repp · 速度和换踏板的时机（摘要）","https://pubmed.ncbi.nlm.nih.gov/9342960/"],
+["Smith · 电子舞曲怎样积累动势，§3.9–3.12","https://mtosmt.org/issues/mto.21.27.2/mto.21.27.2.smith.html"],
+["Henle · 肖邦第三奏鸣曲的德法两种版本","https://blog.henle.de/en/2023/10/09/a-difficult-case-chopins-b-minor-sonata-op-58-in-urtext/"],
+["Henle · 莫扎特 K.331 手稿的两处异文","https://blog.henle.de/en/2015/05/25/the-music-world-will-sit-up-and-take-notice-on-the-new-urtext-edition-of-mozart%E2%80%99s-piano-sonata-in-a-major-kv-331/"],
+["Henle · 贝多芬奏鸣曲里要不要添低八度？","https://blog.henle.de/en/2015/05/11/is-it-ok-to-add-them-%E2%80%93-the-%E2%80%9Cmissing%E2%80%9D-low-notes-in-beethoven%E2%80%99s-piano-sonatas/"],
+["Biamonte · 摇滚中的重音位移与分组冲突，§2–3","https://www.mtosmt.org/issues/mto.14.20.2/mto.14.20.2.biamonte.html"],
+["Geary · 鼓组节奏的三种变化，§3.11","https://mtosmt.org/issues/mto.24.30.2/mto.24.30.2.geary.pdf#page=17"]
 ];
