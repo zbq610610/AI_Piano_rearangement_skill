@@ -5,7 +5,7 @@
    journal.js / reading.js / study.js / app.js，主视觉在 piano.svg。
    设计语言：endfield-ui（蒸馏 v2），还原模式。
    风味选项：页面最顶端一条细三色条（官网配色）。
-   变体卡：accent #ffef01 · paper #eeecec · cut 3px · ground dots（局部）·
+   变体卡：accent #ffef01 · paper #eeecec · cut 3px · ground contours（局部开放等高线）·
            density standard · motion full
    结构：1 原始 token  2 基础层  3 顶栏与页脚  4 通用文字与按钮
          5 首页  6 列表与筛选  7 书目  8 学习计划  9 试听室
@@ -250,7 +250,7 @@ footer .font-note { flex-basis: 100%; margin-top: 2px; padding-top: var(--space-
 .kicker { display: inline-flex; align-items: center; gap: 9px; margin: 0; color: var(--piano-accent); font-family: var(--font-tech); font-size: 13px; font-weight: 700; line-height: 1.5; letter-spacing: .15em; }
 .kicker::before { content: "//"; color: inherit; font-weight: 700; letter-spacing: -.03em; }
 .intro { position: relative; padding: 70px 0 var(--space-7); }
-.intro::after { content: ""; position: absolute; right: 4px; bottom: var(--space-7); width: 176px; height: 88px; opacity: .62; pointer-events: none; background-image: radial-gradient(circle, rgba(220, 220, 220, .48) .8px, transparent 1.15px); background-size: var(--cmp-dots-pitch-est) var(--cmp-dots-pitch-est); -webkit-mask-image: linear-gradient(135deg, transparent 2%, #000 56%, #000 100%); mask-image: linear-gradient(135deg, transparent 2%, #000 56%, #000 100%); }
+.intro::after { content: ""; position: absolute; right: 0; bottom: var(--space-5); width: 292px; height: 174px; opacity: .82; pointer-events: none; background-color: rgba(220, 220, 220, .32); -webkit-mask: var(--contour-pattern-a) right center / contain no-repeat; mask: var(--contour-pattern-a) right center / contain no-repeat; }
 .intro h1 { margin: var(--space-4) 0 var(--space-4); color: var(--piano-white); font-family: var(--font-cn-display); font-size: clamp(44px, 5.2vw, 72px); font-weight: 900; line-height: 1.14; letter-spacing: -.035em; }
 .intro p { max-width: 45em; color: var(--color-footer-gray); font-size: var(--type-body-est); line-height: var(--lay-leading-read-est); }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-5); }
@@ -258,6 +258,8 @@ footer .font-note { flex-basis: 100%; margin-top: 2px; padding-top: var(--space-
   --ef-ring: var(--piano-accent);
   position: relative;
   display: inline-flex;
+  overflow: hidden;
+  isolation: isolate;
   align-items: center;
   justify-content: center;
   gap: 11px;
@@ -342,7 +344,7 @@ footer .font-note { flex-basis: 100%; margin-top: 2px; padding-top: var(--space-
 .hero { position: relative; display: grid; grid-template-columns: minmax(0, 1.07fr) minmax(0, .93fr); align-items: center; gap: clamp(var(--space-6), 4vw, 64px); min-height: 620px; padding: 68px 0 58px; overflow: hidden; isolation: isolate; }
 .hero > div { position: relative; z-index: 3; }
 .hero::before { content: "PIANO"; position: absolute; left: -.045em; top: 54px; z-index: 0; color: rgba(246, 244, 244, .047); font-family: var(--font-latin-display); font-size: clamp(144px, 18vw, 256px); font-weight: 900; font-stretch: 125%; line-height: .82; letter-spacing: -.075em; white-space: nowrap; user-select: none; pointer-events: none; }
-.hero::after { content: ""; position: absolute; right: -2px; bottom: 28px; z-index: 2; width: 190px; height: 104px; opacity: .72; pointer-events: none; background-image: radial-gradient(circle, rgba(246, 244, 244, .52) .85px, transparent 1.15px); background-size: var(--cmp-dots-pitch-est) var(--cmp-dots-pitch-est); -webkit-mask-image: linear-gradient(135deg, transparent 0, #000 55%, #000 100%); mask-image: linear-gradient(135deg, transparent 0, #000 55%, #000 100%); }
+.hero::after { content: ""; position: absolute; right: -10px; bottom: -12px; z-index: 2; width: 380px; height: 250px; opacity: .82; pointer-events: none; background-color: rgba(246, 244, 244, .28); -webkit-mask: var(--contour-pattern-b) right bottom / contain no-repeat; mask: var(--contour-pattern-b) right bottom / contain no-repeat; }
 .hero h1 { margin: var(--space-5) 0 var(--space-5); color: var(--piano-white); font-family: var(--font-cn-display); font-size: clamp(54px, 7.1vw, 104px); font-weight: 900; line-height: 1.07; letter-spacing: -.05em; }
 .hero h1 em { display: inline-block; color: var(--piano-accent); font-style: normal; text-shadow: 5px 5px 0 var(--color-bar-mid-dark); }
 .hero .lead { max-width: 35em; color: var(--color-footer-gray); font-size: var(--type-body-est); font-weight: 400; line-height: 1.85; }
@@ -420,7 +422,7 @@ footer .font-note { flex-basis: 100%; margin-top: 2px; padding-top: var(--space-
 
 /* 8. 学习计划：一张可以续写的检核表 */
 .studyLink { margin: var(--space-3) 0 var(--space-6); }
-.studyLink a { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 var(--space-6); overflow: hidden; border-radius: 999px; background-color: var(--piano-accent); background-image: linear-gradient(90deg, rgba(23, 23, 24, .08), rgba(23, 23, 24, .08)); background-repeat: no-repeat; background-position: left center; background-size: 0% 100%; color: var(--piano-bg); font-size: var(--type-label-est); font-weight: 700; line-height: var(--lay-leading-tight-est); letter-spacing: .01em; transition: background-size var(--motion-dur-exit-est) var(--motion-ease-exit-est); }
+.studyLink a { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 var(--space-6); overflow: hidden; isolation: isolate; border-radius: 999px; background-color: var(--piano-accent); background-image: linear-gradient(90deg, rgba(23, 23, 24, .08), rgba(23, 23, 24, .08)); background-repeat: no-repeat; background-position: left center; background-size: 0% 100%; color: var(--piano-bg); font-size: var(--type-label-est); font-weight: 700; line-height: var(--lay-leading-tight-est); letter-spacing: .01em; transition: background-size var(--motion-dur-exit-est) var(--motion-ease-exit-est); }
 .studyLink a:hover { background-size: 100% 100%; transition-duration: var(--motion-dur-enter-est); transition-timing-function: var(--motion-ease-enter-est); }
 .studyLink a:active { background-image: linear-gradient(90deg, rgba(23, 23, 24, .16), rgba(23, 23, 24, .16)); background-size: 100% 100%; transition-duration: var(--motion-dur-press-est); }
 .plan { position: relative; display: grid; grid-template-columns: 164px minmax(0, 1fr); gap: var(--space-6); margin-bottom: var(--space-2); padding: var(--space-6); border: 1px solid #2d2d2e; border-radius: var(--radius-panel-est); background: var(--piano-panel); color: var(--piano-white); }
@@ -436,7 +438,7 @@ footer .font-note { flex-basis: 100%; margin-top: 2px; padding-top: var(--space-
 .lab .intro h1 { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-5); }
 .lab .intro h1::after { content: ""; flex: 1 1 80px; min-width: 44px; height: var(--cmp-stripe-band-est); background: repeating-linear-gradient(135deg, var(--cmp-stripe-dark-est) 0 var(--cmp-stripe-line-est), transparent var(--cmp-stripe-line-est) var(--cmp-stripe-pitch-est)); }
 .options { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-5); }
-.options button { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 var(--space-6); overflow: hidden; border: 1px solid var(--piano-line-strong); border-radius: 999px; background-color: transparent; background-image: linear-gradient(90deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, .1)); background-repeat: no-repeat; background-position: left center; background-size: 0% 100%; color: var(--piano-copy); font-size: var(--type-label-est); font-weight: 500; line-height: var(--lay-leading-tight-est); white-space: nowrap; transition: background-size var(--motion-dur-exit-est) var(--motion-ease-exit-est), color var(--motion-dur-respond-est) var(--motion-ease-enter-est), border-color var(--motion-dur-respond-est) var(--motion-ease-enter-est); }
+.options button { position: relative; display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 var(--space-6); overflow: hidden; isolation: isolate; border: 1px solid var(--piano-line-strong); border-radius: 999px; background-color: transparent; background-image: linear-gradient(90deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, .1)); background-repeat: no-repeat; background-position: left center; background-size: 0% 100%; color: var(--piano-copy); font-size: var(--type-label-est); font-weight: 500; line-height: var(--lay-leading-tight-est); white-space: nowrap; transition: background-size var(--motion-dur-exit-est) var(--motion-ease-exit-est), color var(--motion-dur-respond-est) var(--motion-ease-enter-est), border-color var(--motion-dur-respond-est) var(--motion-ease-enter-est); }
 .options button:hover { background-size: 100% 100%; color: var(--piano-white); border-color: #8c8c8b; transition-duration: var(--motion-dur-enter-est); transition-timing-function: var(--motion-ease-enter-est); }
 .options button:active { background-image: linear-gradient(90deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .16)); background-size: 100% 100%; transition-duration: var(--motion-dur-press-est); }
 .options button.on { border-color: var(--piano-accent); background-color: var(--piano-accent); background-image: none; color: var(--piano-bg); font-weight: 700; box-shadow: 0 0 0 1px var(--piano-accent), 0 3px 8px rgba(0, 0, 0, .22); }
@@ -452,7 +454,9 @@ footer .font-note { flex-basis: 100%; margin-top: 2px; padding-top: var(--space-
 .lab > .actions { margin-top: var(--space-6); }
 
 /* 10. 阅读页：浅色纸面，深色墨字 */
-.sheet { width: min(920px, 100%); margin: 56px auto 72px; padding: clamp(28px, 5.2vw, 60px); border-radius: var(--radius-panel-est); background: var(--color-panel-light); color: var(--piano-ink); box-shadow: 0 0 0 var(--edge-band-est) rgba(0, 0, 0, .28), 0 24px 64px rgba(0, 0, 0, .32); }
+.sheet { position: relative; width: min(920px, 100%); margin: 56px auto 72px; padding: clamp(28px, 5.2vw, 60px); overflow: hidden; isolation: isolate; border-radius: var(--radius-panel-est); background: var(--color-panel-light); color: var(--piano-ink); box-shadow: 0 0 0 var(--edge-band-est) rgba(0, 0, 0, .28), 0 24px 64px rgba(0, 0, 0, .32); }
+.sheet::before { content: ""; position: absolute; right: -18px; top: -10px; z-index: 0; width: 350px; height: 240px; opacity: .9; pointer-events: none; background-color: rgba(57, 57, 57, .17); -webkit-mask: var(--contour-pattern-a) right top / contain no-repeat; mask: var(--contour-pattern-a) right top / contain no-repeat; }
+.sheet > * { position: relative; z-index: 1; }
 .sheet :focus-visible { outline-color: var(--piano-bg); }
 .sheet .back { min-height: 40px; border-color: var(--cmp-field-line-est); color: var(--piano-ink); background-image: linear-gradient(90deg, var(--state-hover-overlay-est), var(--state-hover-overlay-est)); }
 .sheet .back:hover { background-size: 100% 100%; color: var(--piano-bg); border-color: var(--piano-ink); transition-duration: var(--motion-dur-enter-est); transition-timing-function: var(--motion-ease-enter-est); }
@@ -549,6 +553,31 @@ footer .font-note { flex-basis: 100%; margin-top: 2px; padding-top: var(--space-
 .lesson h3 { color: var(--piano-white); font-family: var(--font-cn); font-size: 21px; font-weight: 700; line-height: 1.4; letter-spacing: 0; }
 .lesson p { margin-top: 2px; overflow: hidden; color: var(--piano-muted); font-size: var(--type-label-est); line-height: var(--lay-leading-ui-est); text-overflow: ellipsis; }
 
+/* 等高线是终末地风味的主纹样：只压在局部表面，不铺满整页。
+   暗底用浅线，亮底用墨线；同一页面只保留这一种纹理。
+   原始纹样来自 endfield-ui 的 assets/contours；这里加重描边，让缩小后的
+   1px 细线在屏幕上仍看得见。三色、眉标、细线等其余语言不变。 */
+.btn::after,
+.studyLink a::after,
+.filters #sort::after,
+.options button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background-color: rgba(23, 23, 24, .34);
+  -webkit-mask: var(--contour-pattern-b) center / 245px auto no-repeat;
+  mask: var(--contour-pattern-b) center / 245px auto no-repeat;
+}
+.btn::after,
+.studyLink a::after { opacity: .9; }
+.filters #sort { isolation: isolate; }
+.filters #sort::after { background-color: rgba(255, 255, 255, .38); -webkit-mask-size: 150px auto; mask-size: 150px auto; opacity: .9; }
+.options button::after { opacity: 0; transition: opacity var(--motion-dur-respond-est) var(--motion-ease-enter-est); }
+.options button.on::after { opacity: 1; }
+
 /* 12. 响应式、减少动态效果 */
 @keyframes ef-tri-grow { from { transform: scaleX(0); } }
 
@@ -558,6 +587,8 @@ footer .font-note { flex-basis: 100%; margin-top: 2px; padding-top: var(--space-
   .row h3 { font-size: 21px; }
   .row .tag { font-size: 13px; }
   .unit { grid-template-columns: 168px minmax(0, 1fr); gap: var(--space-5); }
+  .hero::after { width: 320px; height: 210px; }
+  .sheet::before { width: 300px; height: 210px; }
 }
 
 @media (max-width: 860px) {
@@ -581,7 +612,9 @@ footer .font-note { flex-basis: 100%; margin-top: 2px; padding-top: var(--space-
   .intro { padding: 46px 0 var(--space-6); }
   .intro h1 { font-size: clamp(42px, 6vw, 56px); }
   .intro p { font-size: 17px; }
-  .intro::after { width: 124px; height: 68px; opacity: .5; }
+  .intro::after { width: 230px; height: 136px; opacity: .8; }
+  .hero::after { width: 280px; height: 184px; }
+  .sheet::before { width: 280px; height: 196px; }
   .sheet { margin-top: 40px; margin-bottom: 48px; }
   .lower { gap: var(--space-3); }
   .lower > a { min-height: 172px; padding: var(--space-5); }
@@ -602,7 +635,7 @@ footer .font-note { flex-basis: 100%; margin-top: 2px; padding-top: var(--space-
   nav a { font-size: 13px; letter-spacing: 0; }
   .hero { display: flex; flex-direction: column; align-items: flex-start; gap: 0; padding: 42px 0 20px; }
   .hero::before { top: 32px; left: -4px; font-size: 128px; }
-  .hero::after { width: 112px; height: 72px; right: -2px; bottom: 16px; opacity: .55; }
+  .hero::after { width: 210px; height: 140px; right: -8px; bottom: 6px; opacity: .76; }
   .hero h1 { margin: var(--space-4) 0; font-size: clamp(56px, 15.2vw, 78px); line-height: 1.08; letter-spacing: -.055em; }
   .hero .lead { max-width: 100%; font-size: 16px; line-height: 1.8; }
   .hero .actions { margin-top: var(--space-6); gap: var(--space-3) var(--space-4); }
@@ -667,6 +700,7 @@ footer .font-note { flex-basis: 100%; margin-top: 2px; padding-top: var(--space-
   .lab #explain { font-size: 18px; line-height: 1.75; }
   .lab > .muted { font-size: 13px; }
   .sheet { width: 100%; margin: 24px auto 36px; padding: 26px 20px 30px; }
+  .sheet::before { width: 180px; height: 124px; right: -12px; top: -7px; opacity: .82; }
   .sheet > .eyebrow { margin-top: var(--space-6); gap: var(--space-3); font-size: 11px; letter-spacing: .055em; }
   .sheet > .eyebrow::after { height: 12px; min-width: 24px; }
   .sheet h1 { font-size: clamp(31px, 8.1vw, 40px); line-height: 1.3; letter-spacing: -.025em; }

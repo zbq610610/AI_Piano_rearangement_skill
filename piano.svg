@@ -8,10 +8,20 @@
 <path id="line" d="M10 279C119 320 211 287 272 209S475 24 602 124"/>
 <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" stitchTiles="stitch"/><feComposite in2="SourceGraphic" operator="in"/></filter>
 <clipPath id="rim"><use href="#inside"/></clipPath>
+<clipPath id="disc"><circle cx="345" cy="225" r="191"/></clipPath>
 </defs>
 <circle cx="345" cy="225" r="204" fill="none" stroke="#5f5f5e" stroke-width="1"/>
 <path d="M397.8 27.9A204 204 0 0 1 536.7 155.2" fill="none" stroke="#ffef01" stroke-width="5"/>
 <circle cx="345" cy="225" r="192" fill="#dcdada"/>
+<g clip-path="url(#disc)" fill="none" stroke="#8b8a8a" stroke-width="1" opacity=".72">
+<ellipse cx="432" cy="167" rx="30" ry="16" transform="rotate(-24 432 167)"/>
+<ellipse cx="425" cy="171" rx="59" ry="31" transform="rotate(-23 425 171)"/>
+<ellipse cx="420" cy="174" rx="91" ry="48" transform="rotate(-21 420 174)"/>
+<ellipse cx="412" cy="178" rx="124" ry="66" transform="rotate(-19 412 178)"/>
+<ellipse cx="404" cy="183" rx="158" ry="85" transform="rotate(-17 404 183)"/>
+<ellipse cx="396" cy="188" rx="193" ry="104" transform="rotate(-15 396 188)"/>
+<ellipse cx="388" cy="193" rx="228" ry="124" transform="rotate(-13 388 193)" stroke-width="1.5"/>
+</g>
 <g fill="none" stroke="#777777" stroke-width="1"><use href="#line" y="-16"/><use href="#line" y="-8"/><use href="#line"/><use href="#line" y="8"/><use href="#line" y="16"/></g>
 <g transform="translate(270 -19) rotate(27)">
 <use href="#body" transform="translate(-9 13)" /><use href="#body" transform="translate(-9 13)" fill="url(#hatch)"/>
