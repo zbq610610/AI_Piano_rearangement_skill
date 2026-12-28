@@ -5,7 +5,14 @@
 
   const root = document.documentElement;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  if (reduced.matches) return;
+  /* 插画自身的等高线游走由 SVG 内动画完成；系统要求减少动态效果时换成静态孪生稿。
+     CSS 媒体查询管不到 <img> 内部的 SVG 文档，所以这里显式切换资源。 */
+  const setArtMotion = enabled => {
+    document.querySelectorAll('img[src="piano.svg"], img[src="piano-still.svg"]').forEach(img => {
+      img.src = enabled ? 'piano.svg' : 'piano-still.svg';
+    });
+  };
+  if (reduced.matches) { setArtMotion(false); return; }
 
   root.classList.add('motion-ready');
 
@@ -21,8 +28,8 @@
   document.body.append(progressRail, shutter);
 
   const token = name => getComputedStyle(root).getPropertyValue(name).trim();
-  const enterMs = () => parseFloat(token('--motion-dur-enter-est')) || 320;
-  const staggerMs = () => parseFloat(token('--motion-stagger-est')) || 45;
+  const enterMs = () => parseFloat(token('--motion-dur-enter-est')) || 500;
+  const staggerMs = () => parseFloat(token('--motion-stagger-est')) || 70;
   const shiftPx = () => parseFloat(token('--motion-shift-est')) || 8;
   const enterEase = () => token('--motion-ease-enter-est') || 'cubic-bezier(.22,.8,.32,1)';
 
@@ -186,6 +193,7 @@
 
   /* 如果用户在页面打开后更改系统「减少动态效果」，立刻抵消仍在进行的脚本动效。 */
   reduced.addEventListener?.('change', () => {
+    setArtMotion(!reduced.matches);
     if (reduced.matches && document.getAnimations) {
       document.getAnimations().forEach(animation => {
         if (animation.id === 'ef-note-write') animation.cancel();

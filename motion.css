@@ -6,17 +6,17 @@
    background-size / 颜色。系统开启「减少动态效果」时全部停用。
    ========================================================================== */
 
-/* 现场微调：首版动效偏快，整套节奏放慢约 22%–28%。
-   改的是本站使用的 token 取值，不改变原技能库；所有动画仍只引用这些变量。 */
+/* 现场微调：首版入场偏快，交互反馈保留跟手速度；
+   入场相关 token 再放缓约 23%–27%。改的是本站取值，不改变原技能库。 */
 :root {
   --motion-dur-press-est: 150ms;
   --motion-dur-respond-est: 200ms;
-  --motion-dur-small-est: 300ms;
-  --motion-dur-enter-est: 400ms;
+  --motion-dur-small-est: 370ms;
+  --motion-dur-enter-est: 500ms;
   --motion-dur-exit-est: 260ms;
-  --motion-dur-list-in-est: 460ms;
-  --motion-stagger-est: 55ms;
-  --motion-dur-stage-est: 860ms;
+  --motion-dur-list-in-est: 580ms;
+  --motion-stagger-est: 70ms;
+  --motion-dur-stage-est: 1080ms;
 }
 
 @keyframes ef-rise-in {
@@ -76,6 +76,10 @@
 @keyframes ef-contour-breathe {
   from { opacity: .5; }
   to { opacity: .9; }
+}
+@keyframes ef-contour-glide {
+  from { transform: translate3d(calc(var(--motion-shift-est) * -1.5), calc(var(--motion-shift-est) * -.25), 0); }
+  to { transform: translate3d(calc(var(--motion-shift-est) * 1.5), calc(var(--motion-shift-est) * .5), 0); }
 }
 @keyframes ef-watermark-drift {
   from { transform: translateX(calc(var(--motion-shift-est) * -2)); }
@@ -182,7 +186,16 @@
 /* 首屏的持续动效都很轻：大字标缓慢摆动，局部等高线像仪表的呼吸灯。 */
 .motion-ready .hero::before { animation: ef-watermark-drift calc(var(--motion-dur-stage-est) * 20) linear infinite alternate; }
 .motion-ready .hero::after,
-.motion-ready .intro::after { animation: ef-contour-breathe calc(var(--motion-dur-stage-est) * 7) var(--motion-ease-enter-est) infinite alternate; }
+.motion-ready .intro::after {
+  animation:
+    ef-contour-breathe calc(var(--motion-dur-stage-est) * 7) var(--motion-ease-enter-est) infinite alternate,
+    ef-contour-glide calc(var(--motion-dur-stage-est) * 16) linear infinite alternate;
+}
+.motion-ready .sheet::before {
+  animation:
+    ef-contour-breathe calc(var(--motion-dur-stage-est) * 9) var(--motion-ease-enter-est) infinite alternate,
+    ef-contour-glide calc(var(--motion-dur-stage-est) * 18) linear infinite alternate-reverse;
+}
 
 .motion-ready .titlebar { animation: ef-copy-in var(--motion-dur-enter-est) var(--motion-ease-enter-est) both; animation-delay: calc(var(--motion-dur-enter-est) + var(--motion-stagger-est)); }
 .motion-ready .titlebar h2::before { animation: ef-tick-in var(--motion-dur-enter-est) var(--motion-ease-enter-est) both; animation-delay: calc(var(--motion-dur-enter-est) + var(--motion-stagger-est) * 2); }
