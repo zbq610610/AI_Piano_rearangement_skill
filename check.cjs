@@ -1,7 +1,7 @@
 const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm'), assert = require('node:assert/strict');
 const read = file => fs.readFileSync(path.join(__dirname,file),'utf8');
 const ctx = {document:{querySelector:()=>null}};
-vm.runInNewContext(read('journal.js')+read('reading.js')+read('topics.js')+read('study.js')+read('app.js').split('window.addEventListener')[0]+';Object.assign(this,{notes,phases,reading,roadmap,layers,versions,topics,topicKeys,earLog})',ctx);
+vm.runInNewContext(read('journal.js')+read('reading.js')+read('topics.js')+read('study.js')+read('sections.js')+read('app.js').split('window.addEventListener')[0]+';Object.assign(this,{notes,phases,reading,roadmap,layers,versions,topics,topicKeys,earLog,cases,clips})',ctx);
 for(const entry of ctx.notes){
   assert([7,8].includes(entry.length));
   for(const id of entry[7]||[])assert(ctx.topicKeys.includes(id),id);
@@ -36,7 +36,7 @@ for(const [i,expected] of [[1,[4,6,1,9,1]],[2,[6,7,4,7,0]]]){
   }
   assert.deepEqual(stats,expected);
 }
-for(const file of ['topics.js','study.js','app.js','motion.js','style.css','motion.css'])assert(read('index.html').includes(file));
+for(const file of ['sections.js','sections.css','topics.js','study.js','app.js','motion.js','style.css','motion.css'])assert(read('index.html').includes(file));
 for(const line of ctx.layers)assert.equal(line.reduce((sum,v)=>sum+v.d,0),16);
 for(const version of ctx.versions)for(let t=0;t<16;t+=.5){
   const keys = version.map(i=>ctx.layers[i].find(v=>v.t<=t && t<v.t+v.d).n);
@@ -45,3 +45,19 @@ for(const version of ctx.versions)for(let t=0;t<16;t+=.5){
 for(const match of (read('app.js')+read('README.md')).matchAll(/#note-(\d+)/g))assert(ctx.notes[+match[1]-1]);
 for(const f of ['style.css','piano.svg','index.html','.nojekyll'])read(f);
 console.log('OK · '+ctx.notes.length+' notes · '+seen.size+' sources · '+ctx.roadmap.length+' studies · '+topicKeys.length+' chapters · '+topicKeys.reduce((n,id)=>n+topics[id].sections.length,0)+' sections · '+ctx.versions.length+' variations');
+const menu=read('index.html').match(/<nav .*?<\/nav>/)[0];
+assert.deepEqual([...menu.matchAll(/href="#([^"]+)">([^<]+)/g)].map(m=>m[1]+':'+m[2]),['home:首页','study:知识体系','style:风格研究','log:学习记录','plan:研究计划','books:资料库','studio:试听室']);
+assert.equal(new Set(ctx.cases.map(c=>c.id)).size,ctx.cases.length);
+for(const c of ctx.cases){
+ assert(c.sections.length && c.topics.every(k=>ctx.topicKeys.includes(k)));
+ assert(c.logs.every(n=>ctx.notes[n-1]));
+}
+for(const c of ctx.clips){
+ assert(ctx.cases.some(s=>s.id===c.study)&&c.logs.every(n=>ctx.notes[n-1]));
+ assert(c.times.length>=5 && c.times.length<=7 && c.times[0]===0);
+ assert(c.times.slice(1).every((t,i)=>t>c.times[i]));
+ const data=fs.readFileSync(path.join(__dirname,'assets',c.file));
+ assert.equal(data.toString('ascii',0,4),'OggS');
+ assert(data.includes('OpusHead'));
+}
+console.log(ctx.cases.length+' style studies · '+ctx.clips.length+' excerpts');

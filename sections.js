@@ -1,0 +1,96 @@
+// 一篇研究可以关联多条历史手记。编号与手记链接保持一致。
+const cases=[
+ {id:'bass',tag:'伴奏',name:'同一段旋律，左手何时换一种弹法？',pieces:'This game (2021 ver.) · One Last Kiss',logs:[4,8,9,44],topics:['pulse','junctions'],sections:[
+ ['从 N 段的第五小节听起','《This game》的 N 段开头，左手等了一下才进入，几个单音向上走，停在长音上。第五小节起，左手把和弦一下一下重新弹出来。右手还在唱长音，下面已经有了连续的脚步。第八小节再看低音，原本反复落在同一处的重心也开始移动。','读谱观察','先改变发音的频率，再改变低音走向。两次变化隔着几小节，因而能听出蓄势的过程。'],
+ ['到 Q 段，先听低音落在哪里','Q 段起头，右手高处的重音之后很快落回中间。左手先给一个低八度，再跳上去接切分和弦。等到标出 fff，右手用厚和弦与八度托住旋律，左手换成横跨多个音区的连续分解。','对照','把 Q 段的分解和弦提前放进 N 段，原先从单音到和弦脉搏的变化就被抹掉了。'],
+ ['也有值得保留的重复','按 Animenz 对《One Last Kiss》的说明，背景里反复出现的合成器节奏本身就很重要。两个节奏重叠时，调整各层的轻重就能让注意力转移。','旧稿复盘','下次遇到“左手太重复”，先单听重音。若重复正好维持律动，可以让内声改变去向。若一句已经转弯，低音却仍原地踏步，再改伴奏。']
+ ]},
+ {id:'voicing',tag:'和声',name:'换和弦与换排列，听感差在哪里？',pieces:'偶像 · This game · One Last Kiss',logs:[7,11,26],topics:['voicing','harmony'],sections:[
+ ['先把低音单独读一遍','《偶像》的改编说明里，Animenz 提到第一段说唱有一处改用了 Am、C、F、E。只看根音，开头从 A 跳到 C，收尾从 F 向 E 靠拢。另一个被他拿回来用的材料，根音从 A 逐个半音下行到 F♯。','改编者自述与分析','两种进行的推动方式不同。前者把半音的牵引留到末尾，后者让每一步都带这种牵引。这里说的是根音走向，实际最低音还要核对转位。'],
+ ['和弦究竟落在哪一个字上','翻到《This game》C 段后半的 ff，右手在旋律重音处加入中间的音，随后又展开成八度。左手在低八度与中音区和弦之间跳动。连续追着最高音读，能看出厚度只在部分音上增加。','读谱观察','先圈出重音，再把其余位置的内音临时遮掉。留意哪里失去了和声的方向，哪里反而更容易唱。'],
+ ['把和弦拆开再接起来','《One Last Kiss》的自述提到，叠加太多音容易盖住节奏。回到自己的第一稿，我又遇到另一个极端。分解音已经交代和声，关键位置却听不见一次明确的合奏。','待验证的写法','低音已经交代根音时，试着让右手保留共同音，把变化留给三音或七音。若省去重复根音使重音变薄，再比较保留八度的版本。']
+ ]},
+ {id:'voices',tag:'声部',name:'快音群越过旋律时，谁还在唱？',pieces:'This game · My Dearest · ninelie',logs:[6,9,22,24,44],topics:['inner','transfer'],sections:[
+ ['谱表和手的分工可以分开','《This game》G 段后半，低音谱表上一条上行快线冲到高处，谱面用 r.h. 标出右手接走的音。再看 P 段之后的 l.h.，左手也会到高音谱表接内层音。','读谱观察','用一根手指沿着快线追踪，另一根只点唱句的长音。快线穿过两手时，唱句要听得出自己的重拍。'],
+ ['手忙，听感可以很轻','《My Dearest》十周年版的 maDwaZz 转谱中，第 81 小节两手活动频繁，标记却是 mp。第 114 小节标着 ff，低八度之后反而留了空隙。力度标记据转谱，不能直接等同于现场每个音的响度。','读谱方法','把谱面按旋律、和声支点、低音脉搏、装饰分别读一次。问问哪层需要延续，哪层只要一次清楚的起音。'],
+ ['用旧稿检验交接','《ninelie》Arc 第 29–34 小节把切分动机从上方移向中间，再交给左手。去试听室时，先只跟唱这条线。第二遍把注意力交给高处的回答，听它是否遮住接唱。','来源说明','这版改写时已经读过同曲参考谱，选段用于检查声部清晰度。独立构思能力要留给未见过同曲改编的新作品检验。']
+ ]},
+ {id:'etude',tag:'古典技巧',name:'同样是说唱，为什么一次跑动，一次只留鼓点？',pieces:'偶像 · IRIS OUT',logs:[10,11,16],topics:['etude','touch'],sections:[
+ ['先看两段说唱各自需要什么','按 Animenz 的自述，《偶像》第一段说唱先用交替的小调音阶，随后展开为琶音。到了第二段，鼓点本身站到前面，旋律暂时退开。前一次需要连续咬字的冲劲，后一次要让人等着副歌进入。','比较','两处都可以保留重音和停顿。决定是否填入音高的，是听者接下来应该跟着哪一条线走。'],
+ ['一只手里的两种发音','《IRIS OUT》约 1:00，改编者提到肖邦练习曲 Op.10 No.2。右手的一部分手指负责和弦，另一部分让半音线穿行。把注意力放在和弦重音上，快线经过时仍能辨出原先的切分。','技巧的作用','只剩半音线，切分容易变模糊。只剩和弦，又丢了连续推进的内声。两层同时成立，才值得承担这份难度。'],
+ ['自己的引子选择了另一条路','《きゅうくらりん》的开头只有鼓点。第 12 版借用第 51 小节的内声，让它在第一小节先露面，第二小节的材料来自第 63 小节。','旧稿复盘','这次试的是改变材料出场顺序。听众能否在后面认出开头，仍待复听。']
+ ]},
+ {id:'arc',tag:'曲式',name:'强段可以来得早，第二次靠什么回来？',pieces:'Call of Silence · Secret Base · 人生的旋转木马',logs:[3,4,15,21,27],topics:['returns','peak'],sections:[
+ ['两次抵达，中间多走了一段路','据改编者自述，《Call of Silence》在 1:47 让低音和高处的点缀同时展开。到 3:21，原本可以让同一主题再现，他却插入了另一段材料。快音的持续累积把回归推到 3:55。','听的顺序','第一次留意低音何时出现，第二次留意新段落怎样把耳朵带回旧主题。同一主题因此有两种不同的入口。'],
+ ['抽掉低音也有不同的长度','《Secret Base》第一遍副歌暂时避开低音，3:19 又出现独留右手的片刻，直到 4:03 才放出深低音。《人生的旋转木马》则让开头的材料在终曲之前回来，把先前不同情绪的变奏重新串起。','比较','一种让听者等待某个音区，一种让听者认出久别的材料。两者都给回归设置了可听见的线索。'],
+ ['强段之后也要写下去','《きゅうくらりん》第 11 版恢复了首副歌的低八度。《ninelie》早稿的问题在另一头，高潮刚到两小节就结束，前后也缺少连接。','旧稿复盘','在试听室听前一首的结尾。第 185 小节的合奏过去以后，第 187 小节怎样回轻？这段能检查退出的过程，整首的起落还要连着前文听。']
+ ]}
+];
+function styleIndex(){
+ main.innerHTML=intro('ANIMENZ / STYLE STUDIES','风格研究','同一个改编问题，放进几首作品里比较。每篇都区分改编者自述、谱面观察和自己的试写。')+
+ cases.map((c,i)=>`<a class="row case-row" href="#style-${c.id}"><span class="index">${num(i+1)}</span><div><h3>${c.name}</h3><p>${c.pieces}</p></div><span class="tag">${c.tag}</span><span class="arrow">↗</span></a>`).join('');
+}
+function caseView(id){
+ const i=cases.findIndex(c=>c.id===id), c=cases[i],next=cases[i+1];
+ main.innerHTML=`<article class="sheet chapter"><a class="back" href="#style">← 风格研究</a><div class="eyebrow">${num(i+1)} / ${c.tag}</div><h1>${c.name}</h1><p class="question">${c.pieces}</p>`+
+ c.sections.map(([title,desc,label,note],j)=>`<section><h2><span>${num(j+1)}</span>${title}</h2><p>${desc}</p><p class="take"><strong>${label}</strong>${note}</p></section>`).join('')+
+ '<aside class="more"><h2>相关知识与记录</h2>'+c.topics.map(topicLink).join('')+c.logs.map(n=>`<a class="related" href="#note-${n}">${num(n)} · ${notes[n-1][2]} ↗</a>`).join('')+
+ (clips.some(x=>x.study===id)?'<a class="related" href="#studio">试听相关改编选段 ↗</a>':'')+'</aside><div class="next"><a href="#style">← 全部研究</a>'+
+ (next?`<a href="#style-${next.id}">下一篇 →<br>${next.name}</a>`:'<a href="#studio">去试听室 →</a>')+'</div></article>';
+}
+function caseLinks(n){
+ const links=cases.filter(c=>c.logs.includes(n)).map(c=>`<a class="related" href="#style-${c.id}">${c.name} ↗</a>`);
+ if(n===44||clips.some(c=>c.logs.includes(n)))links.push('<a class="related" href="#studio">试听钢琴改编选段 ↗</a>');
+ return links.length?'<aside class="more"><h2>延伸研究</h2>'+links.join('')+'</aside>':'';
+}
+
+// times 包括末尾余响。波形根据选段录音分段取峰值。
+const clips=[
+ {name:'きゅうくらりん',version:'Piano 12',file:'kyu-excerpt.ogg',start:183,study:'arc',logs:[15,16],
+  title:'合奏之后，怎样收尾',detail:'第 184 小节左手向上走，下一小节双手合在一起。再听第 187 小节，声音回轻，最后一个和弦留出余响。',credit:'取自第 12 版。这个结尾沿用第 11 版的写法。',
+  ...{"times":[0,1.08984,2.18967,3.34644,4.59218,6.00451,8.9614],"peaks":[83,79,80,75,81,81,80,70,83,88,81,83,79,85,85,76,70,88,88,85,85,75,81,77,87,81,75,72,75,72,90,89,79,78,73,92,86,78,78,87,89,84,93,84,91,81,89,88,81,84,77,82,78,90,96,89,89,87,89,90,81,93,90,85,73,68,80,74,78,82,73,56,41,54,68,61,58,54,49,51,49,46,51,51,58,60,55,52,49,43,61,62,54,52,53,46,49,50,46,40,39,34,34,29,25,25,25,22,20,18,13,10,6,5,3,2,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}},
+ {name:'ninelie',version:'Arc',file:'arc-excerpt.ogg',start:29,study:'voices',logs:[18,22],
+  title:'切分动机换到左手',detail:'先听高处的四个音，再到中声部找它们。左手接唱以后，右手的回答渐渐拉长。还能跟唱原来那条线吗？',credit:'这版参考过 Animenz 的同曲钢琴谱，选段用于复盘声部交接。',
+  ...{"times":[0,2.8571,5.7487,8.6403,11.4974,14.3209,17.0796],"peaks":[88,72,61,54,72,69,72,66,59,72,59,51,74,69,58,67,69,68,68,54,46,60,59,53,80,74,65,60,63,61,72,64,46,59,57,47,74,69,53,56,53,57,64,59,59,53,53,53,85,87,82,71,67,82,77,77,65,61,62,59,80,70,66,56,49,96,83,77,77,69,59,55,70,88,93,83,76,81,76,70,68,64,64,60,64,78,69,60,62,88,85,84,77,73,71,59,55,84,91,75,75,78,76,70,62,85,75,78,77,74,63,58,64,81,81,75,66,82,84,68,77,92,88,92,78,89,80,72,63,60,61,57,79,75,70,75,62,64,64,75,76,87,87,69]}}
+];
+function stopExcerpts(){
+ document.querySelectorAll('.clip audio').forEach(a=>a.pause());
+}
+function studio(){
+ main.innerHTML=intro('LISTENING ROOM / PIANO SOLO','试听室','从两首钢琴改编习作里各选六小节。点波形可以从对应小节听起，也可以循环听完整个选段。')+
+ clips.map((c,i)=>{
+  const duration=c.times.at(-1),bounds=c.times.slice(0,-1);
+  const wave=bounds.map((t,j)=>{
+    const end=c.times[j+1],peaks=c.peaks.slice(Math.round(t/duration*c.peaks.length),Math.round(end/duration*c.peaks.length));
+    const bars=peaks.map((h,k)=>`M${k*4+2} ${50-h/2}v${h}`).join('');
+    return `<button type="button" aria-label="从第 ${c.start+j} 小节播放" style="flex:${end-t}"><svg aria-hidden="true" viewBox="0 0 ${peaks.length*4} 100" preserveAspectRatio="none"><path d="${bars}" stroke="currentColor" stroke-width="2.3"/></svg><span>${c.start+j}</span></button>`;
+  }).join('');
+  return `<section class="clip" aria-labelledby="work${i}"><div class="clip-note"><div class="eyebrow">${num(i+1)} / ${c.version}　·　第 ${c.start}–${c.start+bounds.length-1} 小节</div><h2 id="work${i}">${c.name}</h2><h3>${c.title}</h3><p>${c.detail}</p></div>
+   <div class="player"><div class="wave">${wave}<i></i></div>
+   <div class="controls"><audio aria-label="${c.name} 钢琴节选" controls preload="metadata" src="assets/${c.file}"></audio><button type="button" class="repeat" aria-pressed="false">循环</button></div><small role="status"></small></div>
+   <div class="credit"><span>${c.credit}</span><a href="#style-${c.study}">风格研究 ↗</a>${c.logs.map(n=>`<a href="#note-${n}">记录 ${num(n)} ↗</a>`).join('')}</div></section>`
+ }).join('');
+ document.querySelectorAll('.clip').forEach((el,i)=>{
+   const a=el.querySelector('audio'),loop=el.querySelector('.repeat'),cursor=el.querySelector('.wave i'),msg=el.querySelector('small'),buttons=el.querySelectorAll('.wave button'),times=clips[i].times;
+   let tick;
+   function sync(){
+    const t=a.currentTime;
+    cursor.style.left=Math.min(100,100*t/times.at(-1))+'%';
+    buttons.forEach((b,j)=>b.classList.toggle('current',!a.ended&&t>=times[j]&&t<times[j+1]));
+   }
+   function run(){sync();if(!a.paused&&a.isConnected)tick=requestAnimationFrame(run)}
+   a.onplay=()=>{
+    if(!a.isConnected||a.paused)return;
+    document.querySelectorAll('.clip audio').forEach(other=>{if(other!==a)other.pause()});
+    cancelAnimationFrame(tick);run();
+   };
+   a.onpause=()=>{cancelAnimationFrame(tick);sync()};
+   a.onseeked=a.onended=sync;
+   a.onerror=()=>msg.textContent='音频加载失败，请刷新或使用支持 Ogg Opus 的浏览器。';
+   loop.onclick=()=>{a.loop=!a.loop;loop.setAttribute('aria-pressed',String(a.loop))};
+   buttons.forEach((b,j)=>b.onclick=()=>{
+    a.currentTime=times[j];sync();
+    a.play().catch(e=>{if(e.name!=='AbortError')msg.textContent='请使用音频控制条播放，或检查浏览器是否支持 Ogg Opus。'});
+   });
+ });
+}

@@ -1,4 +1,4 @@
-// 基础课按主题组织。日志编号与主题网址均可长期引用。
+// 知识体系按主题组织。日志编号与主题网址均可长期引用。
 const topicKeys=units.flatMap(([,ids])=>ids);
 const byUnit=id=>units.find(([,ids])=>ids.includes(id))[0];
 const topicLink=id=>'<a class="related" href="#study-'+id+'">'+topics[id].title+' ↗</a>';
@@ -6,8 +6,8 @@ const htmlText=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>
 let lessonSearch='',unitFilter='';
 // A unit groups animated lesson links. Only the links participate in the reveal sequence.
 function study(){
-  main.innerHTML=intro('FOUNDATIONS / '+topicKeys.length+' CHAPTERS','钢琴基础课','从读谱、听觉和低音开始，到古典作品里看同一个问题的不同解法。每节先讲读到的内容，再写它对改编的启发。可按顺序读，也可以直接查作品或技法。')+
-  '<div class="filters"><input type="search" id="lessonSearch" aria-label="搜索基础课" placeholder="试试 十度、半终止、巴赫、Op.10"><select aria-label="基础课单元" id="unit"><option value="">全部单元</option>'+
+  main.innerHTML=intro('FOUNDATIONS / '+topicKeys.length+' CHAPTERS','知识体系','从读谱、听觉和低音开始，到古典作品里看同一个问题的不同解法。每节先讲读到的内容，再写它对改编的启发。可按顺序读，也可以直接查作品或技法。')+
+  '<div class="filters"><input type="search" id="lessonSearch" aria-label="搜索知识体系" placeholder="试试 十度、半终止、巴赫、Op.10"><select aria-label="知识体系单元" id="unit"><option value="">全部单元</option>'+
   units.map(([title])=>'<option>'+title+'</option>').join('')+'</select><button id="clearLesson">重置</button></div><div id="lessonCount" class="desc" aria-live="polite"></div><div id="lessons"></div>';
   const draw=()=>{
     let count=0;
@@ -34,9 +34,9 @@ function study(){
 }
 function chapterView(id){
   const {title,question,sections,refs}=topics[id],i=topicKeys.indexOf(id);
-  const neighbor=(j,d)=>topicKeys[j]?'<a href="#study-'+topicKeys[j]+'">'+d+'<br>'+topics[topicKeys[j]].title+'</a>':'<a href="#study">基础课目录</a>';
+  const neighbor=(j,d)=>topicKeys[j]?'<a href="#study-'+topicKeys[j]+'">'+d+'<br>'+topics[topicKeys[j]].title+'</a>':'<a href="#study">知识体系目录</a>';
   const logLinks=notes.map((n,j)=>n[7]?.includes(id)?'<a class="related" href="#note-'+(j+1)+'">手记 '+num(j+1)+' · '+n[2]+' ↗</a>':'').join('');
-  main.innerHTML='<article class="sheet chapter"><a class="back" href="#study">← 基础课目录</a><div class="eyebrow">'+num(i+1)+' / '+byUnit(id)+'</div><h1>'+title+'</h1><p class="question">'+question+'</p>'+
+  main.innerHTML='<article class="sheet chapter"><a class="back" href="#study">← 知识体系目录</a><div class="eyebrow">'+num(i+1)+' / '+byUnit(id)+'</div><h1>'+title+'</h1><p class="question">'+question+'</p>'+
   sections.map(([h,body,use],j)=>'<section><h2><span>'+num(j+1)+'</span>'+h+'</h2><p>'+body+'</p><p class="take"><strong>读谱笔记</strong>'+use+'</p></section>').join('')+
   '<h2>本章参考</h2><p class="refIntro">教材章节、研究与作品导读。上面的读谱笔记是本项目的理解，实际效果还要通过演奏和试听判断。</p>'+
   refs.map(([name,url],j)=>'<a class="book" target="_blank" rel="noopener noreferrer" href="'+htmlText(url)+'"><span class="mono">'+num(j+1)+'</span><span>'+htmlText(name)+'</span><small>'+new URL(url).hostname+'</small>↗</a>').join('')+

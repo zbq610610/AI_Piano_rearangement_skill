@@ -2,7 +2,7 @@
 
 一份中文的钢琴改编学习档案。读者可以从中央 C 开始按顺序读，也可以搜索一首歌、一种技法或一条后来修正的判断。
 
-[首页](https://zbq610610.github.io/AI_Piano_rearangement_skill/) · [从头读](https://zbq610610.github.io/AI_Piano_rearangement_skill/#note-1) · [分层试听](https://zbq610610.github.io/AI_Piano_rearangement_skill/#studio) · [学习计划](https://zbq610610.github.io/AI_Piano_rearangement_skill/#plan) · [书目](https://zbq610610.github.io/AI_Piano_rearangement_skill/#books)
+[首页](https://zbq610610.github.io/AI_Piano_rearangement_skill/#home) · [知识体系](https://zbq610610.github.io/AI_Piano_rearangement_skill/#study) · [风格研究](https://zbq610610.github.io/AI_Piano_rearangement_skill/#style) · [学习记录](https://zbq610610.github.io/AI_Piano_rearangement_skill/#log) · [研究计划](https://zbq610610.github.io/AI_Piano_rearangement_skill/#plan) · [资料库](https://zbq610610.github.io/AI_Piano_rearangement_skill/#books) · [试听室](https://zbq610610.github.io/AI_Piano_rearangement_skill/#studio)
 
 ## 从哪里开始
 
@@ -18,9 +18,11 @@
 
 每轮学习结束后，在 journal.js 末尾追加一条或多条新记录，保留原有编号。同时修订后续练习，在 reading.js 追加参考资料。记录区分参考来源、实际试写、听者反馈与未验证的推测。新增内容随 Git 提交记录版本。
 
-这是独立学习项目，与 Animenz 及所讨论作品的作者无隶属关系。只公开重新撰写的学习笔记、资料索引和原创示范。历史版本中的商业音乐、转谱、录音、歌词与私人交流均不在公开仓库中。
+这是独立学习项目，与 Animenz 及所讨论作品的作者无隶属关系。试听室收录本项目钢琴改编的短选段，原曲录音、参考谱、整曲文件和私人交流不公开。四小节分层练习保留在第 30 条记录下。
 
-## 界面重设计说明（仅 UI）
+风格研究和试听室由 sections.js 管理。选段先按每首一段、每段 4–6 小节选取。等同一首作品有多个值得单独听的段落，再增加同曲选段。请同时标注版本、小节、来源和关联记录。
+
+## 历史版本 · 界面重设计说明（仅 UI）
 
 ![重设计后的首页](docs/ui-redesign-home.png)
 

@@ -1,0 +1,51 @@
+/* 扩展导航与选段播放器。保留原有首页和阅读动效。 */
+nav a { white-space:nowrap }
+@media(min-width:861px) and (max-width:1150px){
+ .brand small {display:none}
+ .top {gap:12px}
+ nav {gap:clamp(12px,1.7vw,20px)}
+ nav a {font-size:14px}
+}
+@media(max-width:860px){
+ nav {padding-inline:4px}
+ nav a {padding-inline:0;letter-spacing:0;font-size:clamp(10px,3.32vw,14px)}
+}
+.lower + .lower {margin-top:var(--space-2)}
+.case-row {grid-template-columns:62px minmax(0,1fr) max-content 38px}
+.clip {background:var(--piano-row); border-radius:var(--radius-panel-est);padding:clamp(20px,3vw,40px);display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:24px 5%;align-items:center;color:var(--piano-white)}
+.clip + .clip {margin-top:18px}
+.clip h2 {font-family:var(--font-cn-display);font-size:clamp(30px,3vw,44px);line-height:1.3;margin:8px 0 16px}
+.clip h3 {font-size:18px;margin-bottom:6px}
+.clip p,.credit {font-size:15px;line-height:1.8;color:var(--piano-copy)}
+.clip .eyebrow {color:var(--piano-accent);font-size:13px}
+.player {min-width:0}
+.wave,.controls,.credit {display:flex;align-items:center}
+.wave {position:relative;margin:0 0 18px;overflow:hidden}
+.wave button {display:grid;gap:6px;min-width:0;justify-items:center;border:0;border-left:1px solid var(--piano-line-strong);padding:10px 0 3px;background:none;color:var(--piano-muted);font:600 13px var(--font-tech)}
+.wave svg {display:block;width:100%;height:82px}
+.wave button:hover,.wave button.current,.wave button:focus-visible {background:rgba(255,239,1,.055);color:var(--piano-accent)}
+.wave i {position:absolute;top:2px;bottom:24px;left:0;width:2px;background:var(--piano-accent);pointer-events:none}
+.clip button:focus-visible {outline:2px solid var(--piano-accent);outline-offset:-2px}
+.controls {gap:12px}
+.controls audio {min-width:0;width:100%;height:44px}
+.repeat {border-radius:40px;background:none;border:1px solid var(--piano-muted);color:var(--piano-white);min-height:44px;padding:0 16px;flex:none;font-size:14px}
+.repeat[aria-pressed=true] {background:var(--piano-accent);color:var(--piano-ink);border-color:transparent}
+.credit {flex-wrap:wrap;grid-column:1/-1;gap:4px 20px;border-top:1px solid var(--piano-line-strong);padding-top:16px;font-size:14px;color:var(--piano-muted)}
+.credit span {margin-right:auto}
+.credit a {color:var(--piano-white);white-space:nowrap;padding:6px 0}
+.credit a:hover {color:var(--piano-accent)}
+@media(max-width:860px){
+ .clip {grid-template-columns:1fr;gap:16px}
+ .credit span {width:100%}
+ .wave svg {height:64px}
+}
+@media(max-width:700px){
+ .row.case-row {grid-template-columns:34px minmax(0,1fr) 28px;grid-template-areas:"index tag arrow" "index main arrow";padding:14px 10px}
+ .case-row .tag {justify-self:start}
+ .row.case-row p {white-space:normal}
+ .clip {padding:16px}
+ .credit {column-gap:12px;font-size:13px}
+ .controls {gap:6px}
+ .repeat {padding:0 10px}
+ .clip h2 {margin:4px 0 10px}
+}
