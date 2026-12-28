@@ -56,6 +56,13 @@ for(const c of ctx.clips){
  assert(ctx.cases.some(s=>s.id===c.study)&&c.logs.every(n=>ctx.notes[n-1]));
  assert(c.times.length>=5 && c.times.length<=7 && c.times[0]===0);
  assert(c.times.slice(1).every((t,i)=>t>c.times[i]));
+ const {key,cuts,width,height}=c.staff;
+ assert.equal(cuts.length*2,c.times.length-1);
+ cuts.forEach((cut,r)=>{
+  assert(cut>0 && cut<100);
+  const svg=read('assets/'+key+'-staff-'+r+'.svg');
+  assert(svg.includes(' '+width+' '+height+'"') && !/<script|href=|<image|file:/i.test(svg));
+ });
  const data=fs.readFileSync(path.join(__dirname,'assets',c.file));
  assert.equal(data.toString('ascii',0,4),'OggS');
  assert(data.includes('OpusHead'));

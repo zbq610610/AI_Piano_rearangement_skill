@@ -46,18 +46,66 @@ function caseLinks(n){
 
 // times 包括末尾余响。波形根据选段录音分段取峰值。
 const clips=[
- {name:'きゅうくらりん',version:'Piano 12',file:'kyu-excerpt.ogg',start:183,study:'arc',logs:[15,16],
+ {name:'きゅうくらりん',version:'Piano 12',file:'kyu-excerpt.ogg',staff:{key:'kyu',width:5935,height:1951,cuts:[54.869,54.07,62.281]},start:183,study:'arc',logs:[15,16],
   title:'合奏之后，怎样收尾',detail:'第 184 小节左手向上走，下一小节双手合在一起。再听第 187 小节，声音回轻，最后一个和弦留出余响。',credit:'取自第 12 版。这个结尾沿用第 11 版的写法。',
   ...{"times":[0,1.08984,2.18967,3.34644,4.59218,6.00451,8.9614],"peaks":[83,79,80,75,81,81,80,70,83,88,81,83,79,85,85,76,70,88,88,85,85,75,81,77,87,81,75,72,75,72,90,89,79,78,73,92,86,78,78,87,89,84,93,84,91,81,89,88,81,84,77,82,78,90,96,89,89,87,89,90,81,93,90,85,73,68,80,74,78,82,73,56,41,54,68,61,58,54,49,51,49,46,51,51,58,60,55,52,49,43,61,62,54,52,53,46,49,50,46,40,39,34,34,29,25,25,25,22,20,18,13,10,6,5,3,2,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}},
- {name:'ninelie',version:'Arc',file:'arc-excerpt.ogg',start:29,study:'voices',logs:[18,22],
+ {name:'ninelie',version:'Arc',file:'arc-excerpt.ogg',staff:{key:'arc',width:6528,height:1725,cuts:[57.687,51.399,50.629]},start:29,study:'voices',logs:[18,22],
   title:'切分动机换到左手',detail:'先听高处的四个音，再到中声部找它们。左手接唱以后，右手的回答渐渐拉长。还能跟唱原来那条线吗？',credit:'这版参考过 Animenz 的同曲钢琴谱，选段用于复盘声部交接。',
   ...{"times":[0,2.8571,5.7487,8.6403,11.4974,14.3209,17.0796],"peaks":[88,72,61,54,72,69,72,66,59,72,59,51,74,69,58,67,69,68,68,54,46,60,59,53,80,74,65,60,63,61,72,64,46,59,57,47,74,69,53,56,53,57,64,59,59,53,53,53,85,87,82,71,67,82,77,77,65,61,62,59,80,70,66,56,49,96,83,77,77,69,59,55,70,88,93,83,76,81,76,70,68,64,64,60,64,78,69,60,62,88,85,84,77,73,71,59,55,84,91,75,75,78,76,70,62,85,75,78,77,74,63,58,64,81,81,75,66,82,84,68,77,92,88,92,78,89,80,72,63,60,61,57,79,75,70,75,62,64,64,75,76,87,87,69]}}
 ];
 function stopExcerpts(){
  document.querySelectorAll('.clip audio').forEach(a=>a.pause());
 }
+// 每行两个小节。分界按谱面实际小节线的位置记录，与音频时长比例无关。
+function staffView(c){
+ const rows=c.staff.cuts.map((cut,r)=>{
+  const first=c.start+2*r;
+  return `<div class="staff-pair"${r?' hidden':''}>
+   <img src="assets/${c.staff.key}-staff-${r}.svg" width="${c.staff.width}" height="${c.staff.height}" alt="${c.name} 钢琴双谱表，第 ${first}–${first+1} 小节">
+   <div class="staff-hits" style="grid-template-columns:${cut}% 1fr">${[first,first+1].map(n=>`<button type="button" aria-label="从第 ${n} 小节试听"><span>${n}</span></button>`).join('')}</div></div>`;
+ }).join('');
+ return `<div class="clip-score"><div class="staff-tools"><strong>五线谱</strong><span class="staff-position"></span>
+  <button type="button" class="staff-zoom" aria-pressed="false">放大</button>
+  <button type="button" class="staff-toggle" aria-expanded="false" aria-controls="staff-${c.staff.key}">查看全段</button></div>
+  <div class="staff-paper" id="staff-${c.staff.key}">${rows}</div></div>`;
+}
+function bindStaff(el,c,playFrom){
+ const toggle=el.querySelector('.staff-toggle'),label=el.querySelector('.staff-position');
+ const rows=el.querySelectorAll('.staff-pair'),bars=el.querySelectorAll('.staff-hits button');
+ const paper=el.querySelector('.staff-paper'),zoom=el.querySelector('.staff-zoom');
+ let all=false,index=0;
+ function pan(){
+  if(!paper.classList.contains('zoomed'))return;
+  const b=bars[index],offset=b.getBoundingClientRect().left-paper.getBoundingClientRect().left;
+  if(offset<0||offset+b.offsetWidth>paper.clientWidth)paper.scrollLeft=index%2?paper.scrollWidth:0;
+ }
+ zoom.onclick=()=>{
+  const on=paper.classList.toggle('zoomed');
+  zoom.setAttribute('aria-pressed',String(on));
+  zoom.textContent=on?'还原':'放大';
+  if(on)pan();else paper.scrollLeft=0;
+ };
+ function display(){
+  rows.forEach((row,r)=>row.hidden=!all&&r!==Math.floor(index/2));
+  label.textContent='第 '+(c.start+index)+' 小节';
+  pan();
+  bars.forEach((bar,j)=>{
+   if(j===index)bar.setAttribute('aria-current','true');
+   else bar.removeAttribute('aria-current');
+  });
+ }
+ toggle.onclick=()=>{
+  all=!all;
+  toggle.setAttribute('aria-expanded',String(all));
+  toggle.textContent=all?'跟随播放':'查看全段';
+  display();
+ };
+ bars.forEach((bar,j)=>bar.onclick=()=>playFrom(j));
+ display();
+ return j=>{if(index!==j){index=j;display()}};
+}
 function studio(){
- main.innerHTML=intro('LISTENING ROOM / PIANO SOLO','试听室','从两首钢琴改编习作里各选六小节。点波形可以从对应小节听起，也可以循环听完整个选段。')+
+ main.innerHTML=intro('LISTENING ROOM / PIANO SOLO','试听室','从两首钢琴改编习作里各选六小节。点击谱面或波形，从任一小节听起。播放时谱面会自动换行。')+
  clips.map((c,i)=>{
   const duration=c.times.at(-1),bounds=c.times.slice(0,-1);
   const wave=bounds.map((t,j)=>{
@@ -68,15 +116,19 @@ function studio(){
   return `<section class="clip" aria-labelledby="work${i}"><div class="clip-note"><div class="eyebrow">${num(i+1)} / ${c.version}　·　第 ${c.start}–${c.start+bounds.length-1} 小节</div><h2 id="work${i}">${c.name}</h2><h3>${c.title}</h3><p>${c.detail}</p></div>
    <div class="player"><div class="wave">${wave}<i></i></div>
    <div class="controls"><audio aria-label="${c.name} 钢琴节选" controls preload="metadata" src="assets/${c.file}"></audio><button type="button" class="repeat" aria-pressed="false">循环</button></div><small role="status"></small></div>
+   ${staffView(c)}
    <div class="credit"><span>${c.credit}</span><a href="#style-${c.study}">风格研究 ↗</a>${c.logs.map(n=>`<a href="#note-${n}">记录 ${num(n)} ↗</a>`).join('')}</div></section>`
  }).join('');
  document.querySelectorAll('.clip').forEach((el,i)=>{
    const a=el.querySelector('audio'),loop=el.querySelector('.repeat'),cursor=el.querySelector('.wave i'),msg=el.querySelector('small'),buttons=el.querySelectorAll('.wave button'),times=clips[i].times;
+   const follow=bindStaff(el,clips[i],playFrom);
    let tick;
    function sync(){
     const t=a.currentTime;
     cursor.style.left=Math.min(100,100*t/times.at(-1))+'%';
-    buttons.forEach((b,j)=>b.classList.toggle('current',!a.ended&&t>=times[j]&&t<times[j+1]));
+    const now=Math.min(times.length-2,times.findLastIndex(start=>t>=start));
+    buttons.forEach((b,j)=>b.classList.toggle('current',!a.ended&&j===now));
+    follow(now);
    }
    function run(){sync();if(!a.paused&&a.isConnected)tick=requestAnimationFrame(run)}
    a.onplay=()=>{
@@ -88,9 +140,10 @@ function studio(){
    a.onseeked=a.onended=sync;
    a.onerror=()=>msg.textContent='音频加载失败，请刷新或使用支持 Ogg Opus 的浏览器。';
    loop.onclick=()=>{a.loop=!a.loop;loop.setAttribute('aria-pressed',String(a.loop))};
-   buttons.forEach((b,j)=>b.onclick=()=>{
+   function playFrom(j){
     a.currentTime=times[j];sync();
     a.play().catch(e=>{if(e.name!=='AbortError')msg.textContent='请使用音频控制条播放，或检查浏览器是否支持 Ogg Opus。'});
-   });
+   }
+   buttons.forEach((b,j)=>b.onclick=()=>playFrom(j));
  });
 }
