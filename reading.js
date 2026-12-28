@@ -206,5 +206,12 @@ const reading = [
 ["Davis · 巴赫无伴奏弦乐中的隐伏复调与切分感","https://mtosmt.org/issues/mto.11.17.1/mto.11.17.1.davis.html"],
 ["Stroud · 副歌之后，收尾还是继续推向高潮？","https://www.mtosmt.org/issues/mto.22.28.2/mto.22.28.2.stroud.html"],
 ["Huguet · 贝多芬奏鸣回旋曲中最后一次回归的位置","https://mtosmt.org/issues/mto.24.30.3/mto.24.30.3.huguet.php"],
-["Hiu-Wah Au · 勃拉姆斯《舒曼主题变奏曲》Op. 23 的调性与全曲组织（表 1）","https://theory.esm.rochester.edu/integral/wp-content/uploads/2019/06/INTEGRAL_25_au.pdf"]
+["Hiu-Wah Au · 勃拉姆斯《舒曼主题变奏曲》Op. 23 的调性与全曲组织（表 1）","https://theory.esm.rochester.edu/integral/wp-content/uploads/2019/06/INTEGRAL_25_au.pdf"],
+["PTNA · 舒伯特 D.899 第三首，两篇日文解说","https://enc.piano.or.jp/musics/21487"],
+["肖邦大赛 · 《摇篮曲》主题在各变奏中的位置","https://www.chopincompetition.pl/en/compositions/121?stage=2439"],
+["Ofcarcik · 贝多芬 Op.110 终乐章的多条叙事线，例 11–12","https://mtosmt.org/issues/mto.20.26.2/mto.20.26.2.ofcarcik.html"],
+["Repp · 旋律中时值与力度变化的可察觉性（摘要）","https://pubmed.ncbi.nlm.nih.gov/8539097/"],
+["Ithaca College · 八度与十二度可逆对位，巴赫第九首创意曲","https://musictech.ithaca.edu/MusicTech/Form/Handouts/DblCpt.html"],
+["荷兰巴赫协会 · BWV 878 赋格的五个阶段","https://www.bachvereniging.nl/en/bwv/bwv-878"],
+["UCSB · 巴赫第一首与第八首创意曲中的可逆对位","https://rothfarb.faculty.music.ucsb.edu/courses/103/invertible-cpt.html"]
 ];

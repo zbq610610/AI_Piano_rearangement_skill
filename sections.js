@@ -422,6 +422,133 @@ const cases=[
    "希望强拍一到就亮出和声，可以把三音提前。想让旋律自己揭出颜色，也可以等。这里按谱面起音讨论，实际余响还受触键和踏板影响。"
   ]
  ]
+},
+{
+ "id": "arc-review",
+ "tag": "旧稿复盘",
+ "name": "《ninelie》右手弹得一样忙，左手怎么接过了歌？",
+ "pieces": "Arc · 第 29–45 小节与两版结尾 · 含试听室第 29–34 小节",
+ "logs": [
+  19,
+  21,
+  22,
+  24,
+  54,
+  55
+ ],
+ "topics": [
+  "transfer",
+  "inner",
+  "exchange",
+  "arrival"
+ ],
+ "refs": [
+  "https://mtosmt.org/issues/mto.20.26.2/mto.20.26.2.ofcarcik.html"
+ ],
+ "sections": [
+  [
+   "先从试听室的第三、四小节听起",
+   "第 31 和 32 小节，左手各有四次起音，取每次最高音，音高和落点相同。右手每小节也各有十次起音。第 31 小节，左手的四个落点都有右手高八度一起弹。第 32 小节，右手十次起音全都避开了这四处。",
+   "我认为最值得保留的地方",
+   "旋律先得到两只手的支持，下一遍才由左手单独唱。右手仍然忙，却从加倍转为穿插。把两小节放在一起，才能听出这次交接。这里比较谱面起音，和弦算一次，延音不重算。"
+  ],
+  [
+   "第 30 小节，旋律走得比手更早",
+   "第 29 小节先听最高的四个重音。第 30 小节前两个位置上下八度同时出现，后两个位置只保留下方的音。第 31 小节右手仍重申较低的那层，左手再在下面接住。到第 32 小节才撤掉这道加倍。",
+   "原来一句“移到左手”说得太快",
+   "真正需要跟唱的是四个落点之间的关系。它先缩下一层，和新声部重合一小节，然后分开。若只看哪只手在演奏，容易漏掉第 30 小节后半的准备。"
+  ],
+  [
+   "第 32 小节还改变了触键",
+   "第 31–34 小节，左手第一下的外声部距离依次是八度、大九度、大十度、大十度。后三处标了琶音。第 32 小节的 MIDI 里，左手最高音比最低音晚约 68 毫秒，右手第一次进入在拍头后约 179 毫秒。",
+   "这段空间给了谁",
+   "低处先响，左手唱音稍后才浮出来，右手的回答又晚一些。三个动作有先后。这个时差是旧稿回放的选择，十度可以怎样弹还要看前后手位和演奏者。"
+  ],
+  [
+   "第 34 小节的跑动从哪里接过来",
+   "第 33 小节，左手把四个主要落点中的后两个升高八度，右手仍避开它们。第 34 小节左手只保留前三个主要落点，第三拍的音在原来第四个落点处结束。就在这里，右手起音，最后一拍继续加密，接入第 35 小节。",
+   "比加一串音更重要的决定",
+   "如果左手在第四个位置仍按原样落下，右手会与它叠在一起。现在这段跑动接到的是前一句已经让出来的位置。听者是否会沿着同一条线追过去，仍待试听判断。"
+  ],
+  [
+   "第 40 到 41 小节，哪些东西真的断了？",
+   "第 40 小节右手有四次八度和十二次穿插的单音。下一小节四个位置改为四音和弦，前两处的顶音升高八度，后两处保留原高度。左手十六分音符一直在走，但这一小节只一次达到中央 C 上方的 C 或更高。前一小节右手穿插的单音有八次到达这个音区。",
+   "我会优先重读这里",
+   "合奏的重量增加了，右手高处的连续活动却没了。若要的是突然齐奏，上句末尾可以先让内声收束。若想继续推进，可以让高处留下一个回答。现稿两者之间的转变很急，左手填满每拍仍解释不了那条线去了哪里。"
+  ],
+  [
+   "第 4 和 44 小节，两手的音符相同",
+   "两处逐手核对，音高、起音和记谱时值一致。第 3 小节右手已有十六次起音，到第 4 小节收为十三次。另一边第 43 小节右手只有七次起音，左手却有十三次。到 44 小节，繁忙的一侧换到上方。",
+   "回望的代价",
+   "第一次从流动中收拢，第二次从和弦中重新展开。第 45 小节第一下已有三音同奏，第 5 小节同一时刻却只出现右手下一层的单音。相同的一小节可以认出旧材料，但它的出口仍要另听。"
+  ],
+  [
+   "加长八小节，哪部分只是把旧句抬高？",
+   "Echo 全曲第 95–96 小节的两手起音、音高和分写时值，在 Arc 第 99–100 小节保留下来。再到第 103–104 小节，右手这两小节的 41 个起音音符整体升了八度。另一个变化出现在句尾。第 100 小节末的和弦到小节线结束，第 104 小节末的四个音却都连到 105 小节第三拍前。",
+   "我对第二次高潮的保留意见",
+   "高八度确实把音域打开了。更有意思的是第 105 小节，上方延长两拍，下方仍整小节跑动，退场的时间有了层次。第二遍能否在升高之前就提出新的音乐内容，仍是这版欠缺的地方。"
+  ]
+ ]
+},
+{
+ "id": "kyu-review",
+ "tag": "旧稿复盘",
+ "name": "《きゅうくらりん》最轻的一句里，还剩几条线？",
+ "pieces": "Piano 12 · 引子和五次内声回归 · 含试听室第 183–188 小节",
+ "logs": [
+  13,
+  15,
+  16,
+  56,
+  57
+ ],
+ "topics": [
+  "returns",
+  "inner",
+  "peak",
+  "arrival"
+ ],
+ "refs": [
+  "https://pubmed.ncbi.nlm.nih.gov/8539097/"
+ ],
+ "sections": [
+  [
+   "先订正“五次相同”",
+   "第 1 小节借自第 51 小节内声，含一个双音，共六次起音。把它与第 51、53、141、166、181 小节的内声逐个比较，节奏、记谱时值和音程关系相同。以 51 为准，后四次分别低 5 个半音、低 15 个半音、高 1 个半音、高 1 个半音。",
+   "两个容易混在一起的问题",
+   "第 11 版保留了上一稿各处的音高。这是比较版本。同一版内部五次出现则有移调。若要找音高和节奏都一样的两次，直接比较 166 和 181。"
+  ],
+  [
+   "为什么第 1 小节露过面，后来仍可能认不出来？",
+   "起初内声独奏。第 51 小节上方加了同音反复，内声的六次起音，每一次都有上方的音一起响。第 141 小节两层同时下移，右手整体比 51 低 15 个半音。第 51 小节内声最低音离左手最高音有 17 个半音，到 141 两条音域的边缘恰好相接。",
+   "听觉假设",
+   "音域相接只说两条线走到过同一高度，并不代表同时撞键。高处的同音容易被记住，下面那条线能不能穿出来，要看音色、力度和上下文。仅仅引用旧材料还不足以形成记忆点。"
+  ],
+  [
+   "第 166 与 181 小节，少弹的一下换了位置",
+   "上方同音每小节都有七次新起音。第 166 小节跨过第二拍，内声独自换音，下面还有一次低音。第 181 小节跨过第四拍，内声换音的位置也从上方的重复里露了出来。两处都用延音线，上面的音还在响。",
+   "再听低处",
+   "第 181 小节的最低音比 166 低 15 个半音。把视线放回这两小节之前，第 165 小节后半还有内声接到末尾，180 小节的内声起音则更早收住。听感变化不能全算在那一枚延音线上。"
+  ],
+  [
+   "第 158 小节撤掉左手，为什么值得保留？",
+   "第 157 到 158 小节，旧稿渲染的整小节平均电平下降约 6.4 dB。第 158–161 小节都没有左手新起音，右手却一直分成两条线，有时下方还以双音支撑。第 162 小节低音回来，右手收成一层，163 小节又把内声接上。",
+   "和《ninelie》第 41 小节相反的选择",
+   "这里让低处暂时离场，同时把伴随旋律的声音留在右手里。第 162 小节的低音回归也没有突然变得很响。我更愿意保留这种收放，让后面的第 173 小节另起一句。"
+  ],
+  [
+   "第 183–185 小节，先合、再分、再合",
+   "试听室的第一小节里，两手八次都一起起音。到 184 小节，右手只有四次，左手十二次，四个位置重合。185 小节左手六次全和右手碰在一起，右手另有一次单独起音。两手合计的起音位置由八变十二，再收成七。",
+   "第 185 小节为什么仍有重量",
+   "第 184 小节共弹下 27 个音，185 小节有 32 个。后者把更多的音放到更少的位置上，同时写到 ff。这里能解释和弦为什么厚，至于哪一下最能打动人，计数给不了答案。"
+  ],
+  [
+   "最后的退场在 p 之前已经开始",
+   "第 185 小节整小节均方根电平约为 −11.5 dBFS。第 186 小节前半约 −10.7，后半约 −15.4。左手第三拍后半最后一次落键，第四拍让右手单独回答。第 187 小节才标 p，右手又分出一条内声，最后一小节两手各只起一次。",
+   "我的取舍",
+   "我会保留 186 小节末尾的交接。写轻还可以让人多听见一条线。数字来自旧稿双声道 WAV，按小节时间切分，合并两声道样本计算均方根。它们描述这一次渲染的电平，无法替代实际听感。"
+  ]
+ ]
 }
 ];
 function caseLocations(c){
@@ -444,7 +571,8 @@ function styleIndex(){
 function furtherCases(id){
  const links={
   bass:['railgun','syncopation'],railgun:['syncopation','third'],syncopation:['railgun','third'],
-  voicing:['third'],voices:['dearest','bios'],arc:['carousel','dearest'],
+  voicing:['third'],voices:['arc-review','dearest','bios'],arc:['kyu-review','carousel','dearest'],
+  'arc-review':['voices','bios','kyu-review'],'kyu-review':['arc','dearest','arc-review'],
   dearest:['bios','third'],bios:['dearest','carousel'],carousel:['arc'],third:['dearest','railgun']
  };
  return (links[id]||[]).map(key=>cases.find(c=>c.id===key)).map(c=>`<a class="related" href="#style-${c.id}">${c.name} ↗</a>`).join('');
@@ -455,7 +583,7 @@ function caseView(id){
  c.sections.map(([title,desc,label,note],j)=>`<section><h2><span>${num(j+1)}</span>${title}</h2><p>${desc}</p><p class="take"><strong>${label}</strong>${note}</p>${j===0?caseLocations(c):''}</section>`).join('')+
  caseReferences(c)+'<aside class="more"><h2>相关知识与记录</h2>'+
  furtherCases(id)+c.topics.map(topicLink).join('')+c.logs.map(n=>`<a class="related" href="#note-${n}">${num(n)} · ${notes[n-1][2]} ↗</a>`).join('')+
- (clips.some(x=>x.study===id)?'<a class="related" href="#studio">试听相关改编选段 ↗</a>':'')+'</aside><div class="next"><a href="#style">← 全部研究</a>'+
+ (clips.some(x=>x.study===id||x.review===id)?'<a class="related" href="#studio">试听相关改编选段 ↗</a>':'')+'</aside><div class="next"><a href="#style">← 全部研究</a>'+
  (next?`<a href="#style-${next.id}">下一篇 →<br>${next.name}</a>`:'<a href="#studio">去试听室 →</a>')+'</div></article>';
 }
 function caseLinks(n){
@@ -466,10 +594,12 @@ function caseLinks(n){
 
 // times 包括末尾余响。波形根据选段录音分段取峰值。
 const clips=[
- {name:'きゅうくらりん',version:'Piano 12',file:'kyu-excerpt.ogg',staff:{key:'kyu',width:5935,height:1951,cuts:[54.869,54.07,62.281]},start:183,study:'arc',logs:[15,16],
+ {name:'きゅうくらりん',version:'Piano 12',file:'kyu-excerpt.ogg',staff:{key:'kyu',width:5935,height:1951,cuts:[54.869,54.07,62.281]},start:183,study:'arc',review:'kyu-review',logs:[15,16,57],
+  tips:["两手八次一起落键，先记住这股整齐的劲。","左手跑开，右手只在四处加入。","左手六次起音都与右手相合，和弦变厚。","第四拍只听右手，左手已先让开。","声音轻下来，留意右手下方新出现的内声。","两手同时落下，听剩下的余响。"],
   title:'合奏之后，怎样收尾',detail:'第 184 小节左手向上走，下一小节双手合在一起。再听第 187 小节，声音回轻，最后一个和弦留出余响。',credit:'取自第 12 版。这个结尾沿用第 11 版的写法。',
   ...{"times":[0,1.08984,2.18967,3.34644,4.59218,6.00451,8.9614],"peaks":[83,79,80,75,81,81,80,70,83,88,81,83,79,85,85,76,70,88,88,85,85,75,81,77,87,81,75,72,75,72,90,89,79,78,73,92,86,78,78,87,89,84,93,84,91,81,89,88,81,84,77,82,78,90,96,89,89,87,89,90,81,93,90,85,73,68,80,74,78,82,73,56,41,54,68,61,58,54,49,51,49,46,51,51,58,60,55,52,49,43,61,62,54,52,53,46,49,50,46,40,39,34,34,29,25,25,25,22,20,18,13,10,6,5,3,2,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}},
- {name:'ninelie',version:'Arc',file:'arc-excerpt.ogg',staff:{key:'arc',width:6528,height:1725,cuts:[57.687,51.399,50.629]},start:29,study:'voices',logs:[18,22],
+ {name:'ninelie',version:'Arc',file:'arc-excerpt.ogg',staff:{key:'arc',width:6528,height:1725,cuts:[57.687,51.399,50.629]},start:29,study:'voices',review:'arc-review',logs:[18,22,54],
+  tips:["先跟住高处的四个落点。","前两处上下八度齐奏，后两处只留较低的音。","左手四个唱音，右手都在高八度陪着。","左手再唱一遍，右手把这四个位置全让开了。","注意第三拍，左手的唱音往上抬了八度。","左手先停，右手接住空出来的位置，再加快。"],
   title:'切分动机换到左手',detail:'先听高处的四个音，再到中声部找它们。左手接唱以后，右手的回答渐渐拉长。还能跟唱原来那条线吗？',credit:'这版参考过 Animenz 的同曲钢琴谱，选段用于复盘声部交接。',
   ...{"times":[0,2.8571,5.7487,8.6403,11.4974,14.3209,17.0796],"peaks":[88,72,61,54,72,69,72,66,59,72,59,51,74,69,58,67,69,68,68,54,46,60,59,53,80,74,65,60,63,61,72,64,46,59,57,47,74,69,53,56,53,57,64,59,59,53,53,53,85,87,82,71,67,82,77,77,65,61,62,59,80,70,66,56,49,96,83,77,77,69,59,55,70,88,93,83,76,81,76,70,68,64,64,60,64,78,69,60,62,88,85,84,77,73,71,59,55,84,91,75,75,78,76,70,62,85,75,78,77,74,63,58,64,81,81,75,66,82,84,68,77,92,88,92,78,89,80,72,63,60,61,57,79,75,70,75,62,64,64,75,76,87,87,69]}}
 ];
@@ -487,12 +617,14 @@ function staffView(c){
  return `<div class="clip-score"><div class="staff-tools"><strong>五线谱</strong><span class="staff-position"></span>
   <button type="button" class="staff-zoom" aria-pressed="false">放大</button>
   <button type="button" class="staff-toggle" aria-expanded="false" aria-controls="staff-${c.staff.key}">查看全段</button></div>
-  <div class="staff-paper" id="staff-${c.staff.key}">${rows}</div></div>`;
+  <div class="staff-paper" id="staff-${c.staff.key}">${rows}</div>
+  <p class="bar-tip" aria-live="off"></p></div>`;
 }
 function bindStaff(el,c,playFrom){
  const toggle=el.querySelector('.staff-toggle'),label=el.querySelector('.staff-position');
  const rows=el.querySelectorAll('.staff-pair'),bars=el.querySelectorAll('.staff-hits button');
  const paper=el.querySelector('.staff-paper'),zoom=el.querySelector('.staff-zoom');
+ const tip=el.querySelector('.bar-tip');
  let all=false,index=0;
  function pan(){
   if(!paper.classList.contains('zoomed'))return;
@@ -508,6 +640,7 @@ function bindStaff(el,c,playFrom){
  function display(){
   rows.forEach((row,r)=>row.hidden=!all&&r!==Math.floor(index/2));
   label.textContent='第 '+(c.start+index)+' 小节';
+  tip.textContent=label.textContent+'　'+c.tips[index];
   pan();
   bars.forEach((bar,j)=>{
    if(j===index)bar.setAttribute('aria-current','true');
@@ -537,7 +670,7 @@ function studio(){
    <div class="player"><div class="wave">${wave}<i></i></div>
    <div class="controls"><audio aria-label="${c.name} 钢琴节选" controls preload="metadata" src="assets/${c.file}"></audio><button type="button" class="repeat" aria-pressed="false">循环</button></div><small role="status"></small></div>
    ${staffView(c)}
-   <div class="credit"><span>${c.credit}</span><a href="#style-${c.study}">风格研究 ↗</a>${c.logs.map(n=>`<a href="#note-${n}">记录 ${num(n)} ↗</a>`).join('')}</div></section>`
+   <div class="credit"><span>${c.credit}</span><a href="#style-${c.review}">选段复盘 ↗</a><a href="#style-${c.study}">风格研究 ↗</a>${c.logs.map(n=>`<a href="#note-${n}">记录 ${num(n)} ↗</a>`).join('')}</div></section>`
  }).join('');
  document.querySelectorAll('.clip').forEach((el,i)=>{
    const a=el.querySelector('audio'),loop=el.querySelector('.repeat'),cursor=el.querySelector('.wave i'),msg=el.querySelector('small'),buttons=el.querySelectorAll('.wave button'),times=clips[i].times;

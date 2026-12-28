@@ -50,9 +50,13 @@ assert.deepEqual([...menu.matchAll(/href="#([^"]+)">([^<]+)/g)].map(m=>m[1]+':'+
 assert.equal(new Set(ctx.cases.map(c=>c.id)).size,ctx.cases.length);
 for(const c of ctx.cases){
  assert(c.sections.length && c.topics.every(k=>ctx.topicKeys.includes(k)));
+ assert(c.sections.every(s=>s.length===4&&s.every(text=>text.trim()&&!/[<>]/.test(text))),c.id);
+ assert((c.refs||[]).every(url=>seen.has(url)),c.id);
  assert(c.logs.every(n=>ctx.notes[n-1]));
 }
 for(const c of ctx.clips){
+ assert(ctx.cases.some(s=>s.id===c.review && s.logs.some(n=>c.logs.includes(n))));
+ assert(c.tips.length===c.times.length-1 && c.tips.every(t=>t.trim()));
  assert(ctx.cases.some(s=>s.id===c.study)&&c.logs.every(n=>ctx.notes[n-1]));
  assert(c.times.length>=5 && c.times.length<=7 && c.times[0]===0);
  assert(c.times.slice(1).every((t,i)=>t>c.times[i]));

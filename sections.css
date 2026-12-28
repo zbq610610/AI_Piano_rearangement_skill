@@ -53,6 +53,8 @@ nav a { white-space:nowrap }
 .clip-score {grid-column:1/-1;min-width:0;border-top:1px solid var(--piano-line-strong);padding-top:10px}
 .staff-tools {display:flex;align-items:center;gap:14px;margin-bottom:10px}
 .staff-tools strong {font-size:17px}
+.clip .bar-tip {margin:12px 0 0;min-height:1.8em;font-variant-numeric:tabular-nums}
+@media(max-width:700px){.clip .bar-tip {min-height:3.6em;margin-inline:10px;font-size:14px}}
 .staff-position {font-size:14px;color:var(--piano-muted);font-variant-numeric:tabular-nums}
 .staff-toggle {margin-left:auto;background:none;color:var(--piano-white);border:1px solid var(--piano-line-strong);border-radius:40px;min-height:40px;padding:0 16px;font-size:14px}
 .staff-toggle:hover {border-color:var(--piano-accent)}
