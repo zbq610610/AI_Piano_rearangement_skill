@@ -16,7 +16,7 @@ function log(){
 }
 function article(i){
  const [d,p,h,k,q,a,r]=notes[i];
- main.innerHTML='<article class="sheet"><a class="back" href="#log">← 全部记录</a><div class="eyebrow">'+num(i+1)+' / '+date(d).replaceAll('-','.')+' · '+phases[p]+'</div><h1>'+h+'</h1><span class="muted">'+k+'</span><h2>当时的问题</h2><p>'+q+'</p><h2>做了什么</h2><p>'+a+'</p><h2>回头看</h2><p>'+r+'</p>'+noteExtras(i)+caseLinks(i+1)+(i===44?'<div class="actions"><a class="btn" href="#bridge">听《过桥》十版对照 →</a></div>':'')+(i===29?'<div class="actions"><a class="btn" href="#exercise">打开分层试听 →</a></div>':'')+
+ main.innerHTML='<article class="sheet"><a class="back" href="#log">← 全部记录</a><div class="eyebrow">'+num(i+1)+' / '+date(d).replaceAll('-','.')+' · '+phases[p]+'</div><h1>'+h+'</h1><span class="muted">'+k+'</span><h2>当时的问题</h2><p>'+q+'</p><h2>做了什么</h2><p>'+a+'</p><h2>回头看</h2><p>'+r+'</p>'+noteExtras(i)+caseLinks(i+1)+((i===44||i===45)?'<div class="actions"><a class="btn" href="#bridge">听《过桥》十版对照 →</a></div>':'')+(i===29?'<div class="actions"><a class="btn" href="#exercise">打开分层试听 →</a></div>':'')+
  '<div class="next">'+(i?'<a href="#note-'+i+'">← 上一条<br>'+notes[i-1][2]+'</a>':'<span></span>')+(i+1<notes.length?'<a href="#note-'+(i+2)+'">下一条 →<br>'+notes[i+1][2]+'</a>':'<a href="#plan">接下来学什么 →</a>')+'</div></article>'
 }
 function books(){

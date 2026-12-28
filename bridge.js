@@ -26,8 +26,8 @@ function bridgeLab(){
  <div class="credit"><span>钢琴采样回放 · 原创练习</span><a download class="bridge-midi">MIDI ↓</a><a download class="bridge-xml">MusicXML ↓</a></div>
  <small role="status"></small>
  </section>
- <div class="bridge-reading"><h2>只改两小节，听接缝</h2><p>先选「直接切换」，点「从第 3 小节听」。接着用「提前铺垫」从同一处再听一次。两版第 1–2 和第 5–8 小节都相同。第 5 小节的低音，是更像新一句的开头，还是前一句的落点？</p>
- <a href="#note-45">回到这次复盘 ↗</a><a href="#style-bass">伴奏的切换时机 ↗</a></div>
+ <div class="bridge-reading"><h2>只改两小节，听接缝</h2><p>先选「直接切换」，点「从第 3 小节听」。接着用「提前铺垫」从同一处再听一次。两版第 1–2 和第 5–8 小节都相同。想让第 5 小节另起一句，听前面的空隙能否让低音站稳。想让它接着上一句走，听下行音是否把你带到了这个低音。</p>
+ <a href="#note-45">试写记录 ↗</a><a href="#note-46">为什么保留两版 ↗</a><a href="#style-bass">伴奏的切换时机 ↗</a></div>
  </div>`;
  const el=main.querySelector('.bridge-lab'),a=el.querySelector('audio'),panel=el.querySelector('.bridge-panel'),repeat=el.querySelector('.repeat'),msg=el.querySelector('[role=status]');
  let current=-1,follow,frame,requested=0,playing=false;
