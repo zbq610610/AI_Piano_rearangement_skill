@@ -1,7 +1,7 @@
 const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm'), assert = require('node:assert/strict');
 const read = file => fs.readFileSync(path.join(__dirname,file),'utf8');
 const ctx = {document:{querySelector:()=>null}};
-vm.runInNewContext(read('journal.js')+read('reading.js')+read('topics.js')+read('study.js')+read('sections.js')+read('app.js').split('window.addEventListener')[0]+';Object.assign(this,{notes,phases,reading,roadmap,layers,versions,topics,topicKeys,earLog,cases,clips})',ctx);
+vm.runInNewContext(read('journal.js')+read('reading.js')+read('topics.js')+read('study.js')+read('sections.js')+read('bridge.js')+read('app.js').split('window.addEventListener')[0]+';Object.assign(this,{notes,phases,reading,roadmap,layers,versions,topics,topicKeys,earLog,cases,clips,bridgeTimes,bridgeSheets,bridgeStudies})',ctx);
 for(const entry of ctx.notes){
   assert([7,8].includes(entry.length));
   for(const id of entry[7]||[])assert(ctx.topicKeys.includes(id),id);
@@ -68,3 +68,25 @@ for(const c of ctx.clips){
  assert(data.includes('OpusHead'));
 }
 console.log(ctx.cases.length+' style studies · '+ctx.clips.length+' excerpts');
+
+assert.equal(ctx.bridgeTimes.length,9);
+assert.equal(ctx.bridgeSheets.length,10);
+assert.equal(ctx.bridgeStudies.length,10);
+assert(ctx.notes[44][2].includes('过桥'));
+assert(ctx.bridgeTimes.every((x,j)=>j===0?x===0:x>ctx.bridgeTimes[j-1]));
+let right;
+for(const [i,s] of ctx.bridgeSheets.entries()){
+ const base='assets/'+s.key;
+ const xml=read(base+'.musicxml');
+ assert.equal((xml.match(/<measure /g)||[]).length,8);
+ const top=Array.from(xml.matchAll(/<note>.*?<\/note>/g),m=>m[0]).filter(n=>n.includes('<staff>1</staff>'));
+ if(i===0)right=top;
+ assert(top.length>30);assert.deepEqual(top,right);
+ assert.equal(s.cuts.length,4);
+ s.cuts.forEach((cut,r)=>{
+  const svg=read(base+'-staff-'+r+'.svg');
+  assert(cut>20 && cut<80 && svg.includes(' '+s.width+' '+s.height+'"') && !/<script|href=|<image|file:/i.test(svg));
+ });
+ for(const [ext,tag] of [['.ogg','OggS'],['.mid','MThd']])assert.equal(fs.readFileSync(path.join(__dirname,base+ext)).toString('ascii',0,4),tag);
+}
+console.log('Bridge · 10 takes, matching upper staff and 40 systems');

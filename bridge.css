@@ -1,0 +1,30 @@
+.bridge-lab {padding-top:30px}
+.bridge-lab > .intro {padding-top:30px}
+.bridge-choices {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.bridge-choices button,.bridge-jump button {background:var(--piano-row);color:var(--piano-white);border:1px solid var(--piano-line-strong);border-radius:5px;text-align:left;min-height:48px;padding:8px 15px;font-size:16px}
+.bridge-choices button b {font-family:var(--font-tech);display:inline-block;width:30px;color:var(--piano-accent)}
+.bridge-choices button:nth-child(n+9) {grid-column:span 2;text-align:center}
+.bridge-choices button[aria-pressed=true] {background:var(--piano-accent);color:var(--piano-ink);font-weight:700}
+.bridge-choices button[aria-pressed=true] b {color:inherit}
+.bridge-choices button:hover,.bridge-jump button:hover {border-color:var(--piano-accent)}
+.bridge-panel {display:block}
+.bridge-head h2 {font-size:24px;margin:0 0 8px}
+.bridge-panel .controls {margin:16px 0 10px}
+.bridge-jump {display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:16px;color:var(--piano-muted);font-size:14px}
+.bridge-jump button {font-size:14px;min-height:40px;padding:6px 13px;border-radius:30px}
+.bridge-jump span {margin-left:auto}
+.bridge-panel .credit {margin-top:15px}
+.bridge-reading {color:var(--piano-copy);line-height:1.9;margin:28px auto 0;max-width:48em}
+.bridge-reading h2 {font-size:22px;color:var(--piano-white)}
+.bridge-reading a,.bridge-lab > .back {display:inline-block;color:var(--piano-accent);padding:9px 18px 9px 0}
+@media(max-width:750px){
+ .bridge-choices {grid-template-columns:1fr 1fr;gap:6px}
+ .bridge-choices button {font-size:14px;padding:6px 8px}
+ .bridge-choices button b {width:20px}
+ .bridge-choices button:nth-child(n+9) {grid-column:span 1}
+ .bridge-head h2 {font-size:21px}
+ .bridge-jump span {margin:0}
+ .bridge-lab > .intro {padding-top:16px}
+ .bridge-lab {padding-top:12px}
+}
+@media(max-width:365px){.bridge-choices button {font-size:13px;padding-inline:4px}.bridge-choices button b {width:15px}}

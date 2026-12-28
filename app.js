@@ -16,7 +16,7 @@ function log(){
 }
 function article(i){
  const [d,p,h,k,q,a,r]=notes[i];
- main.innerHTML='<article class="sheet"><a class="back" href="#log">← 全部记录</a><div class="eyebrow">'+num(i+1)+' / '+date(d).replaceAll('-','.')+' · '+phases[p]+'</div><h1>'+h+'</h1><span class="muted">'+k+'</span><h2>当时的问题</h2><p>'+q+'</p><h2>做了什么</h2><p>'+a+'</p><h2>回头看</h2><p>'+r+'</p>'+noteExtras(i)+caseLinks(i+1)+(i===29?'<div class="actions"><a class="btn" href="#exercise">打开分层试听 →</a></div>':'')+
+ main.innerHTML='<article class="sheet"><a class="back" href="#log">← 全部记录</a><div class="eyebrow">'+num(i+1)+' / '+date(d).replaceAll('-','.')+' · '+phases[p]+'</div><h1>'+h+'</h1><span class="muted">'+k+'</span><h2>当时的问题</h2><p>'+q+'</p><h2>做了什么</h2><p>'+a+'</p><h2>回头看</h2><p>'+r+'</p>'+noteExtras(i)+caseLinks(i+1)+(i===44?'<div class="actions"><a class="btn" href="#bridge">听《过桥》十版对照 →</a></div>':'')+(i===29?'<div class="actions"><a class="btn" href="#exercise">打开分层试听 →</a></div>':'')+
  '<div class="next">'+(i?'<a href="#note-'+i+'">← 上一条<br>'+notes[i-1][2]+'</a>':'<span></span>')+(i+1<notes.length?'<a href="#note-'+(i+2)+'">下一条 →<br>'+notes[i+1][2]+'</a>':'<a href="#plan">接下来学什么 →</a>')+'</div></article>'
 }
 function books(){
@@ -95,9 +95,9 @@ function exercise(){
  document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{if(mode===+b.dataset.mode)return;mode=+b.dataset.mode;score();if(master)play(Math.max(0,(ctx.currentTime-origin)/beat))})
 }
 function render(){
- stop();stopExcerpts();let key=location.hash.slice(1)||'home',n=/^note-(\d+)$/.exec(key),pages={home,log,books,studio,plan,about,study,exercise,style:styleIndex},id=key.slice(6);
+ stop();stopExcerpts();let key=location.hash.slice(1)||'home',n=/^note-(\d+)$/.exec(key),pages={home,log,books,studio,plan,about,study,exercise,bridge:bridgeLab,style:styleIndex},id=key.slice(6);
  if(key.startsWith('style-')&&cases.some(c=>c.id===id)){caseView(id);key='style'}else if(key.startsWith('study-')&&topicKeys.includes(id)){chapterView(id);key='study'}else if(n&&notes[n[1]-1]){article(n[1]-1);key='log'}else if(Object.hasOwn(pages,key))pages[key]();else {home();key='home'}
- if(key==='exercise')key='log';
+ if(key==='exercise'||key==='bridge')key='log';
  document.querySelectorAll('nav a').forEach(a=>{a.classList.toggle('on',a.hash==='#'+key);if(a.classList.contains('on'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  document.title=key==='home'?'琴稿 · AI 钢琴改编手记':$('h1').textContent+' · 琴稿';window.scrollTo(0,0)
 }

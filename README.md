@@ -6,6 +6,8 @@
 
 ## 从哪里开始
 
+- [《过桥》专项练习](https://zbq610610.github.io/AI_Piano_rearangement_skill/#bridge) 对比八种伴奏和两种过渡。练习来自第 45 条记录，提供同步谱面、MIDI 和 MusicXML。
+
 - [第 5 条](https://zbq610610.github.io/AI_Piano_rearangement_skill/#note-5) 记录一次调号误读和订正。
 - [第 16 条](https://zbq610610.github.io/AI_Piano_rearangement_skill/#note-16) 解释为什么把后半段的内声放回引子。
 - [第 24 条](https://zbq610610.github.io/AI_Piano_rearangement_skill/#note-24) 追查渐强中突然消失的声部。
