@@ -6,7 +6,7 @@
    background-size / 颜色。系统开启「减少动态效果」时全部停用。
    ========================================================================== */
 
-/* 现场微调：首版动效偏快，整套节奏放慢约 22%–25%。
+/* 现场微调：首版动效偏快，整套节奏放慢约 22%–28%。
    改的是本站使用的 token 取值，不改变原技能库；所有动画仍只引用这些变量。 */
 :root {
   --motion-dur-press-est: 150ms;
@@ -16,7 +16,7 @@
   --motion-dur-exit-est: 260ms;
   --motion-dur-list-in-est: 460ms;
   --motion-stagger-est: 55ms;
-  --motion-dur-stage-est: 820ms;
+  --motion-dur-stage-est: 860ms;
 }
 
 @keyframes ef-rise-in {
