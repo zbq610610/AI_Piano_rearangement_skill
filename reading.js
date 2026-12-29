@@ -224,5 +224,22 @@ const reading = [
 ["Henle · 莫扎特 K.331 手稿的两处异文","https://blog.henle.de/en/2015/05/25/the-music-world-will-sit-up-and-take-notice-on-the-new-urtext-edition-of-mozart%E2%80%99s-piano-sonata-in-a-major-kv-331/"],
 ["Henle · 贝多芬奏鸣曲里要不要添低八度？","https://blog.henle.de/en/2015/05/11/is-it-ok-to-add-them-%E2%80%93-the-%E2%80%9Cmissing%E2%80%9D-low-notes-in-beethoven%E2%80%99s-piano-sonatas/"],
 ["Biamonte · 摇滚中的重音位移与分组冲突，§2–3","https://www.mtosmt.org/issues/mto.14.20.2/mto.14.20.2.biamonte.html"],
-["Geary · 鼓组节奏的三种变化，§3.11","https://mtosmt.org/issues/mto.24.30.2/mto.24.30.2.geary.pdf#page=17"]
+["Geary · 鼓组节奏的三种变化，§3.11","https://mtosmt.org/issues/mto.24.30.2/mto.24.30.2.geary.pdf#page=17"],
+["Lehtonen、Askenfelt 与 Välimäki · 部分踏板下的三个阶段","https://pubmed.ncbi.nlm.nih.gov/19640015/"],
+["Lehtonen 等 · 延音踏板和钢琴声音的衰减，表 II、III","https://aaltodoc.aalto.fi/server/api/core/bitstreams/45796fb4-439f-4994-9353-c554f63d304c/content#page=2"],
+["Gilead Bar-Elli · D.899 第三首的分拍与六连音","https://openscholar.huji.ac.il/sites/default/files/gileadbar-elli/files/schubertimpromptus_1.pdf#page=4"],
+["Aalto 声学组 · 半踏板实验，六个单音的对照说明","https://research.spa.aalto.fi/publications/papers/jasael-part-pedaling/"],
+["Aalto 声学组 · 合成踏板与真实踏板的对照说明","https://research.spa.aalto.fi/publications/papers/jasa-piano-pedal/"],
+["Alfred · D.899 第三首的版本和声部说明","https://content.alfred.com/catpages/00-44641.pdf#page=3"],
+["Schubert-digital · D 899 的作品目录和早期印本","https://schubert-digital.at/W-00950.html"],
+["David Temperley · 摇滚歌曲的停顿与段落重叠，第 4 节","https://mtosmt.org/issues/mto.11.17.1/mto.11.17.1.temperley.html"],
+["John Paul Ito · 乐句重叠与省略，莫扎特 K.279","https://www.andrew.cmu.edu/user/johnito/music_theory/Form/Form2ExtElsn/Form2NotesHMpt1.pdf#page=1"],
+["Edward Klorman · 海顿第 104 交响曲的第 32 小节，例 10","https://mozartsmusicoffriends.com/wp-content/uploads/2025/07/Notes-on-Metrical-Theory.pdf#page=20"],
+["Open Music Theory · 单拍子、通用拍号、二二拍与弱起","https://viva.pressbooks.pub/openmusictheory/chapter/simple-meter-and-time-signatures/"],
+["W3C MusicXML 4.0 · 装饰音的记谱与演奏取时","https://www.w3.org/2021/06/musicxml40/musicxml-reference/elements/grace/"],
+["MIDI Association · 控制器 64 的开关值","https://midi.org/midi-1-0-control-change-messages"],
+["Paul Wee · 塔尔贝格《歌唱的艺术》与三手效果","https://www.eclassical.com/shop/17115/art53/5059553-8cb996-BIS-2515-booklet.pdf#page=8"],
+["Montague · 肖邦 Op.25 第 1 首的手部动作和旋律高点","https://www.mtosmt.org/issues/mto.12.18.4/mto.12.18.4.montague.php"],
+["Michael Clark · 双手分配史，正文第 57–58 页与第 92–95 页","https://repository.rice.edu/bitstreams/1ffdcdbd-d77e-4a70-a81e-b078f39fa31c/download#page=65"],
+["奥地利国家图书馆 · 1857 年初版，查看第 3 张扫描图","https://viewer.onb.ac.at/10004F9C"]
 ];
