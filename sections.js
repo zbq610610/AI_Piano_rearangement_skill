@@ -26,8 +26,8 @@ const cases=[
  ['抽掉低音也有不同的长度','据改编者自述，《Secret Base》在第一遍副歌收住低音，3:19 独留右手，4:03 才放出极低音。细看谱面，较早的 B、D、G 都已有低音，H 才把首拍再降一个八度。《人生的旋转木马》则让开头的材料在终曲之前回来，把先前不同情绪的变奏重新串起。','比较','一种让听者等待某个音区，一种让听者认出久别的材料。两者都给回归设置了可听见的线索。'],
  ['强段之后也要写下去','《きゅうくらりん》第 11 版恢复了首副歌的低八度。《ninelie》早稿的问题在另一头，高潮刚到两小节就结束，前后也缺少连接。','旧稿复盘','在试听室听前一首的结尾。第 185 小节的合奏过去以后，第 187 小节怎样回轻？这段能检查退出的过程，整首的起落还要连着前文听。']
  ]},
- {id:'railgun',tag:'伴奏',name:'《Only my railgun》的左手，在哪半小节换了写法？',pieces:'Animenz 完整版 · 双音伴奏的小节索引 · 对照《This game》2021 版',logs:[47,48],topics:['pulse','voicing','junctions','returns'],
- refs:["https://research.birmingham.ac.uk/en/publications/effects-of-polyphonic-context-instrumentation-and-metrical-locati/","https://pubmed.ncbi.nlm.nih.gov/24982142/"],
+ {id:'railgun',tag:'伴奏',name:'《Only my railgun》的左手，在哪半小节换了写法？',pieces:'Animenz 完整版 · 双音伴奏的小节索引 · 对照《This game》2021 版',logs:[47,48,88,94],topics:['pulse','voicing','junctions','returns','nocturne-bass','bass-time'],
+ refs:["https://research.birmingham.ac.uk/en/publications/effects-of-polyphonic-context-instrumentation-and-metrical-locati/","https://pubmed.ncbi.nlm.nih.gov/24982142/","https://pmc.ncbi.nlm.nih.gov/articles/PMC5293018/"],
  locations:[
  ['9–18','9–10、13–14、17–18','12','第 11 小节先改走单线，第 15 小节把双音加厚。'],
  ['38–52','38–39、42–43、46–47、50–51','41、49','对照第 40 与 48 小节。两次换成流动的线条，下一小节都只拿回前两拍。'],
@@ -43,7 +43,7 @@ const cases=[
  ['第 75 与 83 小节，同样十六个符头','第 75 小节左手连续十六分音符，每个时刻只弹一个音。第 83 小节标出 f，左手每两拍有一个八度、两个单音、两组双音。每组八个符头，分五次落键。一小节仍有十六个符头，起音时刻却从十六个变成十个。','回看渐强时消失的声部','几根手指一起落下，可以让节奏更鲜明。这和直接删掉一条正在发展的内声有不同后果。第 83 小节的右手音区也变了，不能把力度变化单独归给左手。'],
  ['为何让人觉得整段都在重复？','按第 9 小节的双音写法统计，全曲有 26 个完整小节，分成 13 对。每一对之后都有变化。若把三音和弦的变体也算进去，节奏延续得更久。更关键的是，第 11–12、40–41、48–49、85–86、138–139 小节连离开再回来的位置都很像。','对重复感的解释','我认为反复出现的还有整句话的安排。熟悉这首曲子以后，甚至可以预期左手将在什么时候变成单线。局部变化很细，整句依然可能让人觉得太好猜。'],
  ['对照《This game》，同样的跳跃能留出多久的空隙？','C 段的 ff 处，低八度落下后，左手等了一会才用短单音引出跨拍的和弦。G 段起头，从低处走向切分和弦的路上多了几次起音。Q 段前几小节还听得出低八度和上方和弦的应答，到了 fff，左手展开成长线，右手托住厚重的旋律。','两首曲子的强奏','《Only my railgun》第 83 小节把分散的起音合在一起。《This game》Q 段却把和弦展开，让低音到高音之间的路也被听见。两种方向都能把音乐推向强处。'],
- ['听觉研究能解释到哪里','Witek 等人的鼓组实验发现，切分的稳定感会随同时发声的层次、乐器、拍位和音乐训练而变。Hove 等人让高低音同时等时出现，偶尔把其中一个提前 50 毫秒，发现跟拍更受低声部影响。','证据范围','这两项研究提醒我分开看最低音的时机和双手重合的位置。实验用的是鼓组或简化音列，不能据此断言钢琴家刻意突出哪一个音。下方资料链接指向论文摘要。']
+ ['听觉研究能解释到哪里','Witek 等人的鼓组实验发现，切分的稳定感会随同时发声的层次、乐器、拍位和音乐训练而变。Hove 等人让高低音同时等时出现，偶尔把其中一个提前 50 毫秒，发现跟拍更受低声部影响。','证据范围','这两项研究提醒我分开看最低音的时机和双手重合的位置。实验用的是鼓组或简化音列，不能据此断言钢琴家刻意突出哪一个音。补记见手记 94。后续研究加上迟到条件，高音迟到时的反应也较强。两种情形都有低音在前，不能断言低声部的时间变化总是更醒目。']
  ]},
 {
  "id": "dearest",
@@ -435,14 +435,18 @@ const cases=[
   24,
   54,
   55,
-  78
+  78,
+  93,
+  97
  ],
  "topics": [
   "relay",
   "transfer",
   "inner",
   "exchange",
-  "arrival"
+  "arrival",
+  "inside-entry",
+  "peak-span"
  ],
  "refs": [
   "https://mtosmt.org/issues/mto.20.26.2/mto.20.26.2.ofcarcik.html"
@@ -569,7 +573,8 @@ const cases=[
   "inner",
   "junctions",
   "peak",
-  "pedal-time"
+  "pedal-time",
+  "peak-span"
  ],
  "refs": [
   "https://pubmed.ncbi.nlm.nih.gov/9342960/"
@@ -867,12 +872,14 @@ const cases=[
   73,
   81,
   82,
-  83
+  83,
+  96
  ],
  "topics": [
   "hands",
   "motion-line",
-  "transfer"
+  "transfer",
+  "shared-key"
  ],
  "refs": [
   "https://repository.rice.edu/bitstreams/1ffdcdbd-d77e-4a70-a81e-b078f39fa31c/download#page=65",
@@ -927,6 +934,80 @@ const cases=[
    "这些是针对不同意图的分手思路。实际弹奏是否连得住，还取决于前后落点、跨度、速度与踏板。不能仅凭括号就认定演奏者用的是哪一套指法。"
   ]
  ]
+},
+{
+ "id": "q-turn",
+ "tag": "伴奏",
+ "name": "《This game》Q 段跳了三次，第四次往哪儿走？",
+ "pieces": "2021 版第 8 页 · P 的末两小节、Q 的前八小节与后面的长和弦",
+ "logs": [
+  52,
+  83,
+  96
+ ],
+ "topics": [
+  "bass-time",
+  "nocturne-bass",
+  "peak-span"
+ ],
+ "refs": [
+  "https://d1rbsgppyrdqq4.cloudfront.net/s3fs-public/c7/Tang_asu_0010E_22793.pdf",
+  "https://mtosmt.org/issues/mto.06.12.2/mto.06.12.2.goldenberg.html"
+ ],
+ "guide": [
+  [
+   "从 P 的最后两小节进来",
+   "先找上方整小节的长和弦，下方有标 p 的短句。下一小节 ff 的短和弦后面有一段休止，先听这一短句有没有得到回答。"
+  ],
+  [
+   "Q 第 1–3 小节",
+   "每小节先看右手高处那一下，再把目光移到靠近谱表下沿的两个短音。沿左手跨过第三拍的延音线，找下方共用符干的新音。"
+  ],
+  [
+   "Q 第 4 小节",
+   "右手的第一个和弦移到较低位置。后半往高处走，出现临时升号。下一小节左手才开始连续的十六分音符。"
+  ],
+  [
+   "Q 第 5–8 小节",
+   "从 fff 数四小节。左手每一小节的开头和最后一拍分别看一次。右手每次到第三拍，看看上面那组音是延续还是重新落键。"
+  ],
+  [
+   "Q 第 9 小节",
+   "认出小装饰音之后的长和弦。下面的短低音与切分重新出现，右手一时不用继续跳着回答。"
+  ]
+ ],
+ "sections": [
+  [
+   "先把两个最响的地方隔开",
+   "P 末尾，强奏落下以后，弱声部还在走。短和弦回来，紧接着休止。到了 Q，右手每次先在高处给一记重音，马上跳回较低处唱，连续三次。若把这一页缩小，最显眼的是这三个高点。",
+   "我关心的是高点之后",
+   "每次跳下来，上方都给接下来的短句腾出位置。听第二、三次时，我已经能预期下一次重音后会往哪里走。以下用 Q 所在小节作为第 1 小节。"
+  ],
+  [
+   "第三拍为什么同时像落地、又像悬着？",
+   "前三小节，第二拍后半的和弦连过第三拍。同一瞬间，左手下方另有一次新起音。上面还在拖着前半句，下面已经迈进后半句。对照 C 的第一次 ff，那里两手都让过第三拍。",
+   "与旧分析的联系",
+   "《第三拍，究竟是谁弹的？》讨论了三种分工。这里往后追一步。原先左手一边延续和弦，一边改变低音，换成整片的跑动以后，谁还能让拍子悬着？"
+  ],
+  [
+   "第四次，从较低处出发",
+   "第 4 小节没有再从同样高的位置一跃而下。上方的音程先收在中间，越过第三拍后往高处去，临近小节末又把八度抬起来。下方仍能一个个数出相隔的落点。上面的方向先变，左手的连续快音下一小节才到。",
+   "过渡写在哪里",
+   "试着只比较第 3 和第 5 小节，会漏掉这个朝向的变化。前几次的高音接着要跳回低处，第 4 小节末走到高处，下一句恰好可以从那里继续。"
+  ],
+  [
+   "四小节 fff，每次末拍都多出一点时间",
+   "第 5–8 小节，左手前三拍各四个十六分音符，第四拍两次八分音符。每小节十四次起音。第三拍正拍从原来低处的回答变为跑动中的一站。右手把前半拍已经落下的和弦连过去，跨拍的感觉仍由右手保持。",
+   "哪一层变了",
+   "第三拍下面仍有起音，上面仍有延续。改变的是第三拍周围的距离和密度。末拍的两次起音每小节都在，像给下一轮留出换气。是否需要在这一拍放慢实际速度，谱面没有替演奏者决定。"
+  ],
+  [
+   "第九小节，先让高处停下来",
+   "第四次跑完，右手的短装饰把重心带进长和弦，左手又出现相隔的低音和带空隙的回答。翻回 P 末尾，也能找到高处停住、下面另有事情在发生的一刻。前一次在准备新的强奏，这一次在离开连续跑动。",
+   "我的理解",
+   "我最想借用的是两次换法的先后次序。进强段时先调整高处的走向，随后让低处跑起来。退出来时让高处停驻，下面接手。若换到另一首歌，究竟谁先动，得听当时哪一句还没有唱完。"
+  ]
+ ]
 }
 ];
 function caseLocations(c){
@@ -948,9 +1029,9 @@ function styleIndex(){
 }
 function furtherCases(id){
  const links={
-  bass:['railgun','syncopation','echoes'],railgun:['syncopation','third'],syncopation:['railgun','third'],
+  'q-turn':['crossing','syncopation','arc-review'],bass:['railgun','syncopation','q-turn','echoes'],railgun:['syncopation','third'],syncopation:['q-turn','railgun','third'],
   voicing:['third'],voices:['crossing','arc-review','dearest','bios'],arc:['secret','silence','sincerely','kyu-review','carousel','dearest'],
-  secret:['crossing','sincerely','arc-review','kyu-review'],crossing:['secret','third','voices'],
+  secret:['crossing','sincerely','arc-review','kyu-review'],crossing:['q-turn','secret','third','voices'],
   'arc-review':['voices','bios','kyu-review'],'kyu-review':['arc','dearest','arc-review'],
   sincerely:['silence','echoes','arc-review'],silence:['sincerely','arc','carousel'],echoes:['sincerely','syncopation','arc-review'],
   dearest:['bios','third'],bios:['dearest','carousel'],carousel:['arc'],third:['dearest','railgun']

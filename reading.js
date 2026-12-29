@@ -241,5 +241,20 @@ const reading = [
 ["Paul Wee · 塔尔贝格《歌唱的艺术》与三手效果","https://www.eclassical.com/shop/17115/art53/5059553-8cb996-BIS-2515-booklet.pdf#page=8"],
 ["Montague · 肖邦 Op.25 第 1 首的手部动作和旋律高点","https://www.mtosmt.org/issues/mto.12.18.4/mto.12.18.4.montague.php"],
 ["Michael Clark · 双手分配史，正文第 57–58 页与第 92–95 页","https://repository.rice.edu/bitstreams/1ffdcdbd-d77e-4a70-a81e-b078f39fa31c/download#page=65"],
-["奥地利国家图书馆 · 1857 年初版，查看第 3 张扫描图","https://viewer.onb.ac.at/10004F9C"]
+["奥地利国家图书馆 · 1857 年初版，查看第 3 张扫描图","https://viewer.onb.ac.at/10004F9C"],
+["柏林国家图书馆 · 巴赫 1723 年手稿，BWV 796，第 50 张扫描图","https://digital.staatsbibliothek-berlin.de/werkansicht?PPN=PPN816856265&PHYSID=PHYS_0050&DMDID=DMDLOG_0025"],
+["Bar-Elli · 巴赫三部创意曲，第十首的主题进入","https://gileadbarelli.huji.ac.il/sites/default/files/gileadbar-elli/files/bach-sinfonias_1.pdf"],
+["Music Stack Exchange · BWV 796 第 8–9 小节的演奏讨论","https://music.stackexchange.com/questions/108631/how-does-one-maintain-voice-integrity-when-longer-and-shorter-notes-of-the-same"],
+["肖邦国家版 · 奏鸣曲演奏说明，Op.58 第一乐章第 63–103 小节","https://www.chopin-nationaledition.com/wp-content/uploads/2013/05/sonatas_commentaries.pdf"],
+["肖邦国家版 · 玛祖卡 Op.56 No.2 第 16–17 小节及相似处","https://www.chopin-nationaledition.com/wp-content/uploads/2015/03/mazurkas-commentaries.pdf"],
+["肖邦国家版 · 谐谑曲 Op.20 第 29–33 小节的连线","https://www.chopin-nationaledition.com/wp-content/uploads/2024/05/comment-Scherzos_11-2023.pdf"],
+["Yun Tang · 肖邦两首夜曲的分析与演奏，第三章及谱例 3.6–3.12","https://d1rbsgppyrdqq4.cloudfront.net/s3fs-public/c7/Tang_asu_0010E_22793.pdf"],
+["David Huron · 同类音色下数声部，实验方法及表 1、2","https://citeseerx.ist.psu.edu/document?doi=5b0c2341019080ee53b374420503444e16a7b24a&repid=rep1&type=pdf"],
+["Huron 与 Fantini · 75 首巴赫赋格中的内声进入","https://www.researchgate.net/publication/268255002_The_Avoidance_of_Inner-Voice_Entries_Perceptual_Evidence_and_Musical_Practice_Authors"],
+["Fujioka 等 · 两条同时演奏的旋律与音高变化（摘要）","https://pubmed.ncbi.nlm.nih.gov/16269098/"],
+["Disbergen 等 · 追踪单线与跨声部节奏的两项实验","https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2018.00121/full"],
+["Bigand、McAdams 与 Forêt · 同时辨认两首熟悉旋律里的错音","https://lead.ube.fr/wp-content/uploads/2023/09/000091-divided-attention-in-music.pdf"],
+["Wojtczak、Mehta 与 Oxenham · 高低音的时间判断与同步感","https://pmc.ncbi.nlm.nih.gov/articles/PMC5293018/"],
+["Krumhansl 与 Iverson · 单音和音列中的音高、音色辨认","https://www.brainmusic.org/EducationalActivities/Krumhansl_pitchtimbre1992.pdf"],
+["Goldenberg · 句末重复中的坚持感，例 1、4 与第 2 节","https://mtosmt.org/issues/mto.06.12.2/mto.06.12.2.goldenberg.html"]
 ];
