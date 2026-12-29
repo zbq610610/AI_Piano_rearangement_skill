@@ -260,5 +260,15 @@ const reading = [
 ["Anna Maria Damerau · 舒伯特与李斯特的三首歌曲对读，《小夜曲》与《纺车旁的格蕾琴》","https://repository.tcu.edu/server/api/core/bitstreams/3de348ae-6e3f-4eba-a21f-e831940bf26e/content"],
 ["Alfredo Arjona · 从李斯特《b 小调奏鸣曲》手稿读演奏，MS10–11、MS21，正文 104–105 页等","https://digital.library.unt.edu/ark%3A/67531/metadc804866/m2/1/high_res_d/dissertation.pdf"],
 ["Silvije Vidovic · 李斯特第 6、10、12 号匈牙利狂想曲，主题变形与双手分配，例 2–4、10–14","https://digital.library.unt.edu/ark%3A/67531/metadc149679/m2/1/high_res_d/dissertation.pdf"],
-["Han Wang · 李斯特《超技练习曲》演奏研究，《狩猎》与《扫雪》，例 16、27","https://kuscholarworks.ku.edu/bitstreams/044c4a66-93ba-428b-a369-d98d7b03877d/download"]
+["Han Wang · 李斯特《超技练习曲》演奏研究，《狩猎》与《扫雪》，例 16、27","https://kuscholarworks.ku.edu/bitstreams/044c4a66-93ba-428b-a369-d98d7b03877d/download"],
+["William Caplin · 主题从哪里开始，贝多芬 Op.135 第三乐章，例 1.5","https://www.some.ox.ac.uk/wp-content/uploads/2020/08/28.-Caplin-1998-Some-basic-formal-functions.pdf#page=7"],
+["洛杉矶爱乐 · 舒曼 a 小调钢琴协奏曲，间奏曲的对话与终乐章的主题","https://www.laphil.com/works/piano-concerto-in-a-minor-op-54"],
+["Pearson · 舒曼《童年情景》第 1、3、11 首，低声部与反拍和弦","https://qualifications.pearson.com/content/dam/pdf/A%20Level/Music/2013/Teaching%20and%20learning%20materials/UNIT_3_-_23__Schumann_-_Kinderscenen_Op__15_-_Nos__1_3_and_11_June_2017.pdf#page=2"],
+["门德尔松《无词歌》Op.19 No.1 · 第 25–29 小节的共同音与结尾持续低音","https://skole.nl/images/documents/Mendelssohn%20Op.%2019%20nr.%201%20analyse%20EN.pdf#page=1"],
+["Ken Johansen · 门德尔松 Op.19b No.1，外声部二重唱与双手分担的十六分音符","https://www.informance.biz/browse/199-song-without-words-op-19b-no-1/1323-introduction"],
+["Van Dine · 李斯特的歌曲改编，《渔家女》与《圣母颂》的声部分配，正文第 81–83 页","https://fileserver-az.core.ac.uk/download/70998656.pdf#page=91"],
+["Caleb Mutch · 勃拉姆斯 Op.118 No.4，卡农的重拍和终止的歧义，例 1–3","https://calebmutch.com/uploads/Mutch-Contestable-Cadences.pdf#page=3"],
+["肖邦国家版 · 夜曲演奏说明，Op.62 No.1 第 31、67 小节","https://www.chopin-nationaledition.com/wp-content/uploads/2017/05/nocturnes_commentaries.pdf#page=5"],
+["Aarden 与 von Hippel · 和弦排列怎样影响重复音的选择，第 2.2 节","https://mtosmt.org/retrofit/mto.04.10.2/mto.04.10.2.aarden_hippel_2.2.php"],
+["McAdams、Goodchild 与 Soden · 配器与听觉分组，第 6 节的段落边界","https://mtosmt.org/issues/mto.22.28.3/mto.22.28.3.mcadams.php"]
 ];
