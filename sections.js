@@ -1008,6 +1008,82 @@ const cases=[
    "我最想借用的是两次换法的先后次序。进强段时先调整高处的走向，随后让低处跑起来。退出来时让高处停驻，下面接手。若换到另一首歌，究竟谁先动，得听当时哪一句还没有唱完。"
   ]
  ]
+},
+{
+ "id": "strong-lines",
+ "tag": "对照读谱",
+ "name": "渐强时少了几个音，哪一句还在继续？",
+ "pieces": "《My Dearest》《Sincerely》《This game》与《ninelie》旧稿 · 分清省音、换手和收句",
+ "logs": [
+  97,
+  103,
+  104,
+  105,
+  106
+ ],
+ "topics": [
+  "virtuoso-hands",
+  "liszt-bridge",
+  "opera-returns",
+  "liszt-motif",
+  "bass-time",
+  "peak-span"
+ ],
+ "refs": [
+  "https://digital.library.unt.edu/ark%3A/67531/metadc149679/m2/1/high_res_d/dissertation.pdf",
+  "https://digital.library.unt.edu/ark%3A/67531/metadc804866/m2/1/high_res_d/dissertation.pdf",
+  "https://digital.library.unt.edu/ark%3A/67531/metadc500053/m2/1/high_res_d/dissertation.pdf#page=46"
+ ],
+ "guide": [
+  [
+   "《My Dearest》十周年版 · 97–105 与 153–157",
+   "从开头四个短音里认出后半组。第 97 小节找完整的音型，接着看 101 小节末它往哪只手去。第 153 小节改找缺失的前半组。"
+  ],
+  [
+   "《Sincerely》 · J 第 16 小节到 K 末",
+   "先看震音在哪里停，再沿跑动看谁先到低处。J 的最后两小节也做一次，这次追踪方向相反。进 K 后继续跟到第八小节以后。"
+  ],
+  [
+   "《This game》2021 版 · Q 第四至八小节",
+   "从左手何时折返读到下一小节起点。只看右手短音与延音的位置，找出左手开始连续跑动以后还能认出的分组。"
+  ],
+  [
+   "《ninelie》Arc · 31–32、40–41 与 104–105",
+   "试听室只覆盖第一组。后两组依据旧稿的谱面记录，用来比较声部退场，未做新版本或听辨测试。"
+  ]
+ ],
+ "sections": [
+  [
+   "第一次把音型交给另一只手，最后一次把它补全",
+   "《My Dearest》第 97 小节已经可以认出引子。第 101 小节末音型转到下方，103 又回上方。到第 153 小节，它只露出每组后两个短音。154 小节比前一小节多答一次，155 又少一次，156 恢复，157 才把每组开头补回。",
+   "少掉的那一回答",
+   "155 的第三拍没有回答，第二、四拍仍在。还能预期它下次会出现，正是这里渐强却减少起音的意义。第 97 小节为另一条线腾地方，第 153 小节往后，音型自己成了悬念。"
+  ],
+  [
+   "第一次强奏完成了下行，第二次从低处折返",
+   "《Sincerely》J 第十六小节，左手的震音停下来接下行，把重心送到第十七小节。这里已经能作为一次局部高潮。J 末两小节改由低处向上发起，右手接住，渐慢后才进 K。",
+   "为什么还要 K 的后半",
+   "前六小节反复的高音分解型让中声部有了固定背景。七、八小节后，高处转向八度和和弦，里面仍冒出上行回答。若在第二次强奏一到就收束，听者能听见抵达，却听不见回答越过高音停顿的那一刻。"
+  ],
+  [
+   "换掉左手的表面节奏，还能找到原来的拍子",
+   "《This game》Q 开头的低八度之后有空隙，中层和弦跨过拍点。第四小节先让双手一起改变走向，到第五小节才出现成片十六分音符。后四小节右手仍有延过拍点的声音，左手则在最后一拍拉开时值。",
+   "分两次换",
+   "我的读法是，第四小节先离开旧写法，第五小节才确定新的运动。若在第一次高音和弦上就直接加满十六分音符，这两件事会挤在一起。这里引用的是已提供的谱例，不能由相似手法推出古典作品直接影响了改编者。"
+  ],
+  [
+   "旧稿里，算得清音数也可能认错问题",
+   "《ninelie》第 31 与 32 小节，左手四个落点继续，右手由同拍加倍改成全部避开。第 40 小节右手有四次八度和十二次穿插，41 小节改为四次四音和弦。左手虽一直在动，却只一次达到 C5 或更高。原先十二个穿插音有八个在这个范围。",
+   "我的判断",
+   "第 32 小节仍能在同样的位置找到那句话。第 41 小节同时失去高处的来回运动和它的间隙，余下的左手解决的是低处的连续性。旧稿最需要解释的是高处这句话在何时说完。"
+  ],
+  [
+   "把同一处断点放进两种结局",
+   "若第 41 小节要让众声合一，前一句最后一次穿插可以提前接近和弦顶音，落在一起时结束。若想保留悬念，可以让第一次和弦后仍有短促回答，第二次留空，等更后面的长音才答完。两种设想都要连着前后乐句听。",
+   "尚未验证",
+   "前一种主动放弃一层独立声部，换取共同落点。后一种会增加高音遮住歌声的风险。第 105 小节上下错时退出可作对照。这里留下的是两种判断依据，未改动旧谱。"
+  ]
+ ]
 }
 ];
 function caseLocations(c){
@@ -1029,12 +1105,13 @@ function styleIndex(){
 }
 function furtherCases(id){
  const links={
-  'q-turn':['crossing','syncopation','arc-review'],bass:['railgun','syncopation','q-turn','echoes'],railgun:['syncopation','third'],syncopation:['q-turn','railgun','third'],
+  'strong-lines':['dearest','sincerely','q-turn','arc-review'],
+  'q-turn':['strong-lines','crossing','syncopation','arc-review'],bass:['railgun','syncopation','q-turn','echoes'],railgun:['syncopation','third'],syncopation:['q-turn','railgun','third'],
   voicing:['third'],voices:['crossing','arc-review','dearest','bios'],arc:['secret','silence','sincerely','kyu-review','carousel','dearest'],
   secret:['crossing','sincerely','arc-review','kyu-review'],crossing:['q-turn','secret','third','voices'],
-  'arc-review':['voices','bios','kyu-review'],'kyu-review':['arc','dearest','arc-review'],
-  sincerely:['silence','echoes','arc-review'],silence:['sincerely','arc','carousel'],echoes:['sincerely','syncopation','arc-review'],
-  dearest:['bios','third'],bios:['dearest','carousel'],carousel:['arc'],third:['dearest','railgun']
+  'arc-review':['strong-lines','voices','bios','kyu-review'],'kyu-review':['arc','dearest','arc-review'],
+  sincerely:['strong-lines','silence','echoes','arc-review'],silence:['sincerely','arc','carousel'],echoes:['sincerely','syncopation','arc-review'],
+  dearest:['strong-lines','bios','third'],bios:['dearest','carousel'],carousel:['arc'],third:['dearest','railgun']
  };
  return (links[id]||[]).map(key=>cases.find(c=>c.id===key)).map(c=>`<a class="related" href="#style-${c.id}">${c.name} ↗</a>`).join('');
 }
