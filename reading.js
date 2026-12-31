@@ -274,5 +274,8 @@ const reading = [
 ["Dowling、Kwak 与 Andrews · 辨认陌生旋律时，间隔内有无干扰怎样影响轮廓与音程的作用（摘要）","https://pubmed.ncbi.nlm.nih.gov/7885812/"],
 ["W. J. Dowling · 两条旋律交错时，音区和事先提示的作用，实验 II、III","https://acousticslab.org/RECA293/293Files/293Downloads/Dowling1973_InterleavedMelodies.pdf#page=1"],
 ["Freya Bailes · 听众何时认出熟悉的旋律，节奏与音高的线索（摘要）","https://researchers.westernsydney.edu.au/en/publications/dynamic-melody-recognition-distinctiveness-and-the-role-of-musica/"],
-["Matthew BaileyShea · 贝多芬 Op.2 No.1 与肖邦夜曲 Op.55 No.1，重复后的两种继续方式，例 1、3b","https://journals.library.columbia.edu/index.php/currentmusicology/article/download/5033/2302/8721#page=2"]
+["Matthew BaileyShea · 贝多芬 Op.2 No.1 与肖邦夜曲 Op.55 No.1，重复后的两种继续方式，例 1、3b","https://journals.library.columbia.edu/index.php/currentmusicology/article/download/5033/2302/8721#page=2"],
+["Christy Keele · 肖邦四首谐谑曲的高潮，例 1.3 与第 33–34 页","https://scholarworks.iu.edu/iuswrrest/api/core/bitstreams/a7409777-2142-4aa6-a5a2-9838b05e4f50/content#page=33"],
+["Blair Allen Johnston · 拉赫玛尼诺夫的和声与高潮，第 22–23、66–67 页","https://deepblue.lib.umich.edu/bitstream/2027.42/63739/1/blarzn_1.pdf#page=37"],
+["Diego Cubero · 浪漫主义乐段的前后句如何相接，§7–10、17–18","https://mtosmt.org/issues/mto.21.27.4/mto.21.27.4.cubero.html"]
 ];

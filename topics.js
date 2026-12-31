@@ -105,7 +105,7 @@ const units = [
       "virtuoso-hands"
     ]
   ],
-  ["乐段之间的和声与声部",["frame-return","chord-attacks","relay-line","reply-register","melodic-memory"]]
+  ["乐段之间的和声与声部",["frame-return","chord-attacks","relay-line","reply-register","melodic-memory","after-arrival"]]
 ];
 const topics = {
   notation: {
@@ -3100,6 +3100,50 @@ const topics = {
       [
         "Matthew BaileyShea · 贝多芬 Op.2 No.1 与肖邦夜曲 Op.55 No.1，重复后的两种继续方式，例 1、3b",
         "https://journals.library.columbia.edu/index.php/currentmusicology/article/download/5033/2302/8721#page=2"
+      ]
+    ]
+  },
+  "after-arrival": {
+    "title": "高潮落下以后，哪一层还在往前走？",
+    "question": "最紧张的一拍、和声解决的一拍、手终于慢下来的一拍，分别在哪里？",
+    "sections": [
+      [
+        "先听出两次不同的重音",
+        "肖邦第二谐谑曲里有两处很近的重音。Keele 把第 540 小节看作张力的高点。四小节的下行过后，到第 544 小节强拍，双手终于落回降 B 小调。此后仍有强烈的两小节节奏反复，和弦转位让低音能继续级进。和声已经给了答案，节奏还留着刚才的冲劲。",
+        "从最后一次上冲读到解决以后两句。试着解释每一次重音分别在催促什么，又在哪一拍让人松了一口气。"
+      ],
+      [
+        "把副歌的入口和终止分开",
+        "Nobile 在 §2.6 讨论两类副歌。一类把之前累积的期待交给副歌第一拍去满足。另一类进入副歌后，仍要走到句尾才给出明确的和声收束。钢琴上一砸出低八度，两类开头都可能很有分量。",
+        "对照第五稿第 129–130 和 142–143 小节。第一次有更大的音区变化。第二次低音移向主音，右手也停在长和弦上。这两处值得用不同方式强调。"
+      ],
+      [
+        "两句话在哪一拍共用一个和弦",
+        "Cubero 并读肖邦两首玛祖卡。在 Op.63 No.2，第八小节的属和弦结束前句，第九小节仍从属功能起步，两句界限清楚。Op.67 No.2 的同一个属和弦却同时承担前句收尾和后句开头。相同功能可以重新起句，也可以让前后两句真正重合。",
+        "分两次打拍子，一次跟前句唱到末尾，一次从后句开头唱起。标出两次都唱到的那一拍。单纯踩着踏板让旧音多响一会儿，只能说明音响有重叠。"
+      ],
+      [
+        "最响的一刻过去，和声还记得什么",
+        "Johnston 分析拉赫玛尼诺夫的歌曲《A-u!》时，在尾奏里找到了高潮处两种音高材料混合后的痕迹。尾奏已经安静下来，听觉上的不安仍有来处。对钢琴改编很有启发，强段留下的痕迹也可以只是和弦里一个显眼的音。",
+        "先听尾奏中哪一个音使人迟迟不肯落定，再回到高潮寻找它的来历。《My Dearest》里我选的是第 133 小节的降 A，它只保留了很短时间。两首作品在这里有不同的和声做法。"
+      ]
+    ],
+    "refs": [
+      [
+        "Christy Keele · 肖邦四首谐谑曲的高潮，例 1.3 与第 33–34 页",
+        "https://scholarworks.iu.edu/iuswrrest/api/core/bitstreams/a7409777-2142-4aa6-a5a2-9838b05e4f50/content#page=33"
+      ],
+      [
+        "Blair Allen Johnston · 拉赫玛尼诺夫的和声与高潮，第 22–23、66–67 页",
+        "https://deepblue.lib.umich.edu/bitstream/2027.42/63739/1/blarzn_1.pdf#page=37"
+      ],
+      [
+        "Diego Cubero · 浪漫主义乐段的前后句如何相接，§7–10、17–18",
+        "https://mtosmt.org/issues/mto.21.27.4/mto.21.27.4.cubero.html"
+      ],
+      [
+        "Drew Nobile · 副歌的第一拍与句末终止，§2.6 及例 8",
+        "https://www.mtosmt.org/issues/mto.22.28.3/mto.22.28.3.nobile.html"
       ]
     ]
   }
