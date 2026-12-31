@@ -105,7 +105,7 @@ const units = [
       "virtuoso-hands"
     ]
   ],
-  ["乐段之间的和声与声部",["frame-return","chord-attacks","relay-line","reply-register"]]
+  ["乐段之间的和声与声部",["frame-return","chord-attacks","relay-line","reply-register","melodic-memory"]]
 ];
 const topics = {
   notation: {
@@ -3056,6 +3056,50 @@ const topics = {
       [
         "Caleb Mutch · 勃拉姆斯 Op.118 No.4，卡农的重拍和终止的歧义，例 1–3",
         "https://calebmutch.com/uploads/Mutch-Contestable-Cadences.pdf#page=3"
+      ]
+    ]
+  },
+  "melodic-memory": {
+    "title": "哪一拍，才听出开头回来了？",
+    "question": "在谱上找到几颗相同的音，离听众认出一个乐句还有多远？",
+    "sections": [
+      [
+        "让一句旋律慢慢露面",
+        "Bailes 请 32 位听者辨认 120 条旋律，记录认出来的时刻。她的一个模型里，最有解释力的线索主要来自时值和音高组合的独特程度。某一拍多停一下，可能比前面的连续上行更有辨识度。后一句是改编时值得尝试的推想。",
+        "在谱上圈两处。一处是旧材料最早出现的地方，一处是自己听到这里才敢接着哼的地方。两处之间的音乐值得保留，尤其当它恰好能带人跨过段落边界。"
+      ],
+      [
+        "两次出现之间，听过什么？",
+        "Dowling、Kwak 与 Andrews 把陌生旋律移调重现，也写出走向相同、音程不同的干扰项。短暂空白后，听者很依赖旋律的升降轮廓。中间听过别的旋律后，精确音程的相对作用在部分实验中增加。换用完整民歌曲调，结果又有差别。",
+        "同一句隔一拍回答和隔两段再现，可以试着保留不同的东西。相隔很远时，除了升降方向，再检查最有特征的跳进、停顿和后一句的节奏。这个取舍仍得回到曲子里听。"
+      ],
+      [
+        "自己知道答案，可能听得太清楚",
+        "Dowling 把两条旋律的音逐个交错。拉开两条线的音区有助于分辨，事先告诉听者要找哪条熟悉的曲调也会改变结果。钢琴上的和弦会同时发声，延音踏板又会把先后的声音混在一起，实验没有直接检验这种织体。",
+        "先让没看谱的人说说哪一句听起来熟，再提示要找的声部。两次听到的东西可以不一样。写谱的人已经知道该跟哪条线，自己复听时把这个条件记下来。"
+      ],
+      [
+        "听者刚要接唱，音乐就转弯了",
+        "BaileyShea 比较贝多芬第一钢琴奏鸣曲开头与肖邦《夜曲》Op.55 No.1。贝多芬把开头的材料截短，肖邦第三次起句仍像前两次，随后逐渐改变方向，走向终止。两种写法都让重复产生了对下一句的期待。",
+        "回看旧稿时可以把问题倒过来。听者已经能猜到下一拍了吗？如果能，接下来才有机会换掉低音、延后回答，或者让熟悉的句尾完全照旧，把变化留给伴奏。"
+      ]
+    ],
+    "refs": [
+      [
+        "Dowling、Kwak 与 Andrews · 辨认陌生旋律时，间隔内有无干扰怎样影响轮廓与音程的作用（摘要）",
+        "https://pubmed.ncbi.nlm.nih.gov/7885812/"
+      ],
+      [
+        "W. J. Dowling · 两条旋律交错时，音区和事先提示的作用，实验 II、III",
+        "https://acousticslab.org/RECA293/293Files/293Downloads/Dowling1973_InterleavedMelodies.pdf#page=1"
+      ],
+      [
+        "Freya Bailes · 听众何时认出熟悉的旋律，节奏与音高的线索（摘要）",
+        "https://researchers.westernsydney.edu.au/en/publications/dynamic-melody-recognition-distinctiveness-and-the-role-of-musica/"
+      ],
+      [
+        "Matthew BaileyShea · 贝多芬 Op.2 No.1 与肖邦夜曲 Op.55 No.1，重复后的两种继续方式，例 1、3b",
+        "https://journals.library.columbia.edu/index.php/currentmusicology/article/download/5033/2302/8721#page=2"
       ]
     ]
   }

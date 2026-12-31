@@ -270,5 +270,9 @@ const reading = [
 ["Caleb Mutch · 勃拉姆斯 Op.118 No.4，卡农的重拍和终止的歧义，例 1–3","https://calebmutch.com/uploads/Mutch-Contestable-Cadences.pdf#page=3"],
 ["肖邦国家版 · 夜曲演奏说明，Op.62 No.1 第 31、67 小节","https://www.chopin-nationaledition.com/wp-content/uploads/2017/05/nocturnes_commentaries.pdf#page=5"],
 ["Aarden 与 von Hippel · 和弦排列怎样影响重复音的选择，第 2.2 节","https://mtosmt.org/retrofit/mto.04.10.2/mto.04.10.2.aarden_hippel_2.2.php"],
-["McAdams、Goodchild 与 Soden · 配器与听觉分组，第 6 节的段落边界","https://mtosmt.org/issues/mto.22.28.3/mto.22.28.3.mcadams.php"]
+["McAdams、Goodchild 与 Soden · 配器与听觉分组，第 6 节的段落边界","https://mtosmt.org/issues/mto.22.28.3/mto.22.28.3.mcadams.php"],
+["Dowling、Kwak 与 Andrews · 辨认陌生旋律时，间隔内有无干扰怎样影响轮廓与音程的作用（摘要）","https://pubmed.ncbi.nlm.nih.gov/7885812/"],
+["W. J. Dowling · 两条旋律交错时，音区和事先提示的作用，实验 II、III","https://acousticslab.org/RECA293/293Files/293Downloads/Dowling1973_InterleavedMelodies.pdf#page=1"],
+["Freya Bailes · 听众何时认出熟悉的旋律，节奏与音高的线索（摘要）","https://researchers.westernsydney.edu.au/en/publications/dynamic-melody-recognition-distinctiveness-and-the-role-of-musica/"],
+["Matthew BaileyShea · 贝多芬 Op.2 No.1 与肖邦夜曲 Op.55 No.1，重复后的两种继续方式，例 1、3b","https://journals.library.columbia.edu/index.php/currentmusicology/article/download/5033/2302/8721#page=2"]
 ];
