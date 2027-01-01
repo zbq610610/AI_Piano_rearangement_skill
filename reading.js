@@ -277,5 +277,9 @@ const reading = [
 ["Matthew BaileyShea · 贝多芬 Op.2 No.1 与肖邦夜曲 Op.55 No.1，重复后的两种继续方式，例 1、3b","https://journals.library.columbia.edu/index.php/currentmusicology/article/download/5033/2302/8721#page=2"],
 ["Christy Keele · 肖邦四首谐谑曲的高潮，例 1.3 与第 33–34 页","https://scholarworks.iu.edu/iuswrrest/api/core/bitstreams/a7409777-2142-4aa6-a5a2-9838b05e4f50/content#page=33"],
 ["Blair Allen Johnston · 拉赫玛尼诺夫的和声与高潮，第 22–23、66–67 页","https://deepblue.lib.umich.edu/bitstream/2027.42/63739/1/blarzn_1.pdf#page=37"],
-["Diego Cubero · 浪漫主义乐段的前后句如何相接，§7–10、17–18","https://mtosmt.org/issues/mto.21.27.4/mto.21.27.4.cubero.html"]
+["Diego Cubero · 浪漫主义乐段的前后句如何相接，§7–10、17–18","https://mtosmt.org/issues/mto.21.27.4/mto.21.27.4.cubero.html"],
+["Catrina Sorae Kim · The Romantic Introduction，第 29–30 页与第 2 章，贝多芬反复出现的引子","https://urresearch.rochester.edu/fileDownloadForInstitutionalItem.action?itemFileId=190688&itemId=36897#page=40"],
+["Chen-Gia Tsai · 预感主部回归的听觉线索，前瞻记忆的理论模型","https://journals.sagepub.com/eprint/I6FUJWHCAJRZZ2PKKW3Q/full"],
+["College Music Symposium · A Structural Model for the Eroica Finale?，贝多芬 Op.35 引子与书信","https://symposium.music.org/22/articles/a-structural-model-for-the-eroica-finale"],
+["巴登-符腾堡教学资料 · Das Variieren in der Musik，贝多芬 Op.35 与第三交响曲终曲","https://rp.baden-wuerttemberg.de/fileadmin/RP-Internet/Tuebingen/Abteilung_7/Fachberater/_DocumentLibraries/Documents/Beethoven_Variieren.pdf#page=8"]
 ];

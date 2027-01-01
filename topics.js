@@ -105,7 +105,7 @@ const units = [
       "virtuoso-hands"
     ]
   ],
-  ["乐段之间的和声与声部",["frame-return","chord-attacks","relay-line","reply-register","melodic-memory","after-arrival"]]
+  ["乐段之间的和声与声部",["frame-return","chord-attacks","relay-line","reply-register","melodic-memory","after-arrival","new-passage"]]
 ];
 const topics = {
   notation: {
@@ -3144,6 +3144,50 @@ const topics = {
       [
         "Drew Nobile · 副歌的第一拍与句末终止，§2.6 及例 8",
         "https://www.mtosmt.org/issues/mto.22.28.3/mto.22.28.3.nobile.html"
+      ]
+    ]
+  },
+  "new-passage": {
+    "title": "写出新段落之后，下一句有什么不同？",
+    "question": "钢琴独奏加了一段原曲里没有的音乐，听众靠什么认出它与前后属于同一首歌？",
+    "sections": [
+      [
+        "引子可以反复回来，每次与主句靠得更近",
+        "Kim 比较贝多芬《悲怆》与弦乐四重奏 Op.132 的首乐章。《悲怆》的慢板再次出现时，与快板有明显分界。Op.132 第 75 小节起，开头的音型能独立拉长。第 193 小节，它又能融进较快的主题。记住一个开头，靠的有时是重新听见那一整段，有时是认出它已经成了另一句话的一部分。",
+        "读《若能绽放光芒》参考谱时，把第 5 和 97 小节的右手单列，再换上各自低音。接着去找第 101 小节只用两轮就讲完的问答。一个改了和声，一个缩短了时间。"
+      ],
+      [
+        "先听到主题下面的音乐",
+        "贝多芬在谈到钢琴变奏曲 Op.35 的信里说到，引子先出示主题的低音，之后从二声部写到三声部、四声部，主题才完整出现。细看第二次低音出现时，上下声部互补成连续八分音符，原先只是填空的上方和弦音，已经让人预感到后来会唱出的线条。",
+        "如果开头不想直接唱副歌，可以从伴奏里挑出一条有方向的线。它第一次独立成句，第二次仍在原位置，听众这才发现上面还可以长出一首歌。这里借用的是先后关系。"
+      ],
+      [
+        "认出旧材料与期待新段落，发生在不同的拍子上",
+        "Tsai 讨论奏鸣曲再过渡时，把引起注意的变化和提示即将回归的主题线索分开。音色、奏法变了，耳朵会被吸引。随后听见一个熟悉的片段，才可能猜到将要回来的是哪一句。文章提出的是理论模型，在流行钢琴改编里仍要逐段听。",
+        "《My Dearest》两次渐慢之后，休止前相同的和弦足以让我认出旧位置。休止后，高八度的单音和迟迟未落的低音，又使我不再那么确信会接回原来的强奏。"
+      ],
+      [
+        "把扩写暂时拿掉，听它改变了后面哪一句",
+        "比较两份整稿会同时听到速度、力度与配器的差别。要判断一段扩写的作用，先保留同一个入口和出口，分别听全段、直连与两个半段。删节处没重写，尤其要提防把换手位的生硬误判为段落本身多余。",
+        "第五稿的第 39 小节在四份对听里用的是同一份演奏数据。第 35 小节存在时，我倾向于把其中一条内声听成回话。直接接过去时，它反而像从第 34 小节长音下自然生出的新句。两种听法都值得保留。"
+      ]
+    ],
+    "refs": [
+      [
+        "Catrina Sorae Kim · The Romantic Introduction，第 29–30 页与第 2 章，贝多芬反复出现的引子",
+        "https://urresearch.rochester.edu/fileDownloadForInstitutionalItem.action?itemFileId=190688&itemId=36897#page=40"
+      ],
+      [
+        "Chen-Gia Tsai · 预感主部回归的听觉线索，前瞻记忆的理论模型",
+        "https://journals.sagepub.com/eprint/I6FUJWHCAJRZZ2PKKW3Q/full"
+      ],
+      [
+        "College Music Symposium · A Structural Model for the Eroica Finale?，贝多芬 Op.35 引子与书信",
+        "https://symposium.music.org/22/articles/a-structural-model-for-the-eroica-finale"
+      ],
+      [
+        "巴登-符腾堡教学资料 · Das Variieren in der Musik，贝多芬 Op.35 与第三交响曲终曲",
+        "https://rp.baden-wuerttemberg.de/fileadmin/RP-Internet/Tuebingen/Abteilung_7/Fachberater/_DocumentLibraries/Documents/Beethoven_Variieren.pdf#page=8"
       ]
     ]
   }
