@@ -1,14 +1,14 @@
 const main=document.querySelector('main'), $=q=>document.querySelector(q);
 const num=n=>String(n).padStart(2,'0'), date=d=>d.length===5?'2026-'+d:d;
-const intro=(en,title,desc)=>'<div class="intro"><div class="kicker">'+en+'</div><h1>'+title+'</h1><p>'+desc+'</p></div>';
+const intro=(en,title,desc='')=>'<div class="intro">'+(en?'<div class="kicker">'+en+'</div>':'')+'<h1>'+title+'</h1>'+(desc?'<p>'+desc+'</p>':'')+'</div>';
 const ord=notes.map((_,i)=>i);
-const row=i=>{const [d,p,h,k,ask]=notes[i];return '<a class="row" href="#note-'+(i+1)+'"><span class="index">'+num(i+1)+'</span><time datetime="'+date(d)+'">'+date(d).replaceAll('-','.')+'</time><div><h3>'+h+'</h3><p>'+ask+'</p></div><span class="tag">'+phases[p]+'</span><span class="arrow">↗</span></a>'};
+const row=i=>{const [d,p,h,k]=notes[i];return '<a class="row" href="#note-'+(i+1)+'"><span class="index">'+num(i+1)+'</span><time datetime="'+date(d)+'">'+date(d).replaceAll('-','.')+'</time><div><h3>'+h+'</h3><p>'+k+'</p></div><span class="tag">'+phases[p]+'</span><span class="arrow">↗</span></a>'};
 let query='',phase='',reverse=true,bookQuery='';
-const blank='<p class="empty">没有找到匹配的记录，请换个词试试。</p>';
+const blank='<p class="empty">没找到，换个词试试。</p>';
 function log(){
- main.innerHTML=intro('ARCHIVE / '+notes.length+' NOTES','学习记录','从一个音开始，到写出整首，再回到读谱和听辨。点开一条记录，可以看到当时的问题、试过的办法和仍然存疑的地方。')+
- '<div class="filters"><input id="find" type="search" aria-label="搜索记录" placeholder="搜索曲名、技法或问题"><select aria-label="学习阶段" id="phase"><option value="">全部阶段</option>'+phases.map((s,i)=>'<option value="'+i+'">'+s+'</option>').join('')+'</select><button id="sort"></button><button id="reset">重置</button></div><p id="count" class="desc" aria-live="polite"></p><div id="rows"></div>';
- const draw=()=>{const items=ord.filter(i=>{let n=notes[i];return (phase===''||n[1]===+phase)&&[...n,phases[n[1]],date(n[0])].join(' ').toLowerCase().includes(query.trim().toLowerCase())});
+ main.innerHTML=intro('','学习记录')+
+ '<div class="filters"><input id="find" type="search" aria-label="搜索记录" placeholder="搜曲名、技法或小节号"><select aria-label="学习阶段" id="phase"><option value="">全部阶段</option>'+phases.map((s,i)=>'<option value="'+i+'">'+s+'</option>').join('')+'</select><button id="sort"></button><button id="reset">重置</button></div><p id="count" class="desc" aria-live="polite"></p><div id="rows"></div>';
+ const draw=()=>{const items=ord.filter(i=>{let n=notes[i];return (phase===''||n[1]===+phase)&&[...n,phases[n[1]],n[1]===7?'若能绽放光芒 Hikaru Nara':'',date(n[0])].join(' ').toLowerCase().includes(query.trim().toLowerCase())});
  $('#count').textContent='共 '+items.length+' 条记录';$('#sort').textContent=reverse?'最新在前 ↓':'最早在前 ↑';$('#rows').innerHTML=(reverse?items.reverse():items).map(row).join('')||blank};
  $('#find').value=query;$('#phase').value=phase;
  $('#find').oninput=e=>{query=e.target.value;draw()};$('#phase').onchange=e=>{phase=e.target.value;draw()};
@@ -16,27 +16,31 @@ function log(){
 }
 function article(i){
  const [d,p,h,k,q,a,r]=notes[i];
- main.innerHTML='<article class="sheet"><a class="back" href="#log">← 全部记录</a><div class="eyebrow">'+num(i+1)+' / '+date(d).replaceAll('-','.')+' · '+phases[p]+'</div><h1>'+h+'</h1><span class="muted">'+k+'</span><h2>当时的问题</h2><p>'+q+'</p><h2>做了什么</h2><p>'+a+'</p><h2>回头看</h2><p>'+r+'</p>'+noteExtras(i)+caseLinks(i+1)+((i===44||i===45)?'<div class="actions"><a class="btn" href="#bridge">听《过桥》十版对照 →</a></div>':'')+(i===29?'<div class="actions"><a class="btn" href="#exercise">打开分层试听 →</a></div>':'')+
- '<div class="next">'+(i?'<a href="#note-'+i+'">← 上一条<br>'+notes[i-1][2]+'</a>':'<span></span>')+(i+1<notes.length?'<a href="#note-'+(i+2)+'">下一条 →<br>'+notes[i+1][2]+'</a>':'<a href="#plan">接下来学什么 →</a>')+'</div></article>'
+ main.innerHTML='<article class="sheet"><a class="back" href="#log">← 全部记录</a><div class="eyebrow">'+num(i+1)+' / '+date(d).replaceAll('-','.')+' · '+phases[p]+'</div><h1>'+h+'</h1><span class="muted">'+k+'</span><p class="question">'+q+'</p><p>'+a+'</p><p>'+r+'</p>'+noteExtras(i)+caseLinks(i+1)+((i===44||i===45)?'<div class="actions"><a class="btn" href="#bridge">听《过桥》的十种写法 →</a></div>':'')+(i===29?'<div class="actions"><a class="btn" href="#exercise">听三种弹法 →</a></div>':'')+
+ '<div class="next">'+(i?'<a href="#note-'+i+'">← 上一条<br>'+notes[i-1][2]+'</a>':'<span></span>')+(i+1<notes.length?'<a href="#note-'+(i+2)+'">下一条 →<br>'+notes[i+1][2]+'</a>':'<a href="#plan">研究计划 →</a>')+'</div></article>'
 }
 function books(){
- main.innerHTML=intro('READING LIST / '+reading.length,'资料库','整理过的教材章节、论文与教学资料。每一项都标出查阅方向，点击可前往原站。部分链接直接打开 PDF。收录表示学习时涉及过，不代表已通读全文。')+
- '<div class="filters"><input id="bq" type="search" aria-label="检索资料" placeholder="搜索作者、主题或域名，如 肖邦、对位、Belkin"><button id="clear">清空</button></div><div id="books"></div>';
+ main.innerHTML=intro(reading.length+' 份资料','资料库','这里列的是写笔记时查过的章节和文章。部分链接会直接打开 PDF。')+
+ '<div class="filters"><input id="bq" type="search" aria-label="检索资料" placeholder="搜作者、主题或网站名"><button id="clear">清空</button></div><div id="books"></div>';
  const draw=()=>{$('#books').innerHTML=reading.map(([t,u],i)=>[t,u].join(' ').toLowerCase().includes(bookQuery.trim().toLowerCase())?'<a class="book" target="_blank" rel="noopener noreferrer" href="'+u+'"><span class="mono">'+num(i+1)+'</span><span>'+t+'</span><small>'+new URL(u).hostname+'</small>↗</a>':'').join('')||blank};
  $('#bq').value=bookQuery;$('#bq').oninput=e=>{bookQuery=e.target.value;draw()};$('#clear').onclick=()=>{bookQuery=$('#bq').value='';draw()};draw()
 }
 function plan(){
- main.innerHTML=intro('ROADMAP / NEXT STUDIES','研究计划','先研读教材与古典作品，再比较局部写法，最后回到整曲。知识体系收录已完成的研读，下面保留尚待查证的问题。')+
- '<p class="studyLink"><a href="#study">阅知识体系 · '+topicKeys.length+' 章 →</a></p>'+roadmap.map(([k,h,desc,test],i)=>'<section class="plan"><span class="eyebrow">'+num(i+1)+' / '+k+'</span><div><h2>'+h+'</h2><p>'+desc+'</p><p class="muted">复查方法　'+test+'</p></div></section>').join('')
+ main.innerHTML=intro('','研究计划')+
+ '<p class="studyLink"><a href="#study">已整理的笔记 · '+topicKeys.length+' 章 →</a></p>'+roadmap.map(([k,h,desc,test],i)=>'<section class="plan"><span class="eyebrow">'+num(i+1)+' / '+k+'</span><div><h2>'+h+'</h2><p>'+desc+'</p><p class="muted">'+test+'</p></div></section>').join('')
 }
 function about(){
- main.innerHTML='<article class="sheet">'+intro('ABOUT','关于琴稿','这里记录一个 AI 助手和一位钢琴爱好者怎样一起练习钢琴改编。手记里的“我”指参与试写和分析的 AI。')+'<h2>怎样理解这些记录</h2><p>早期条目根据留存的研究稿、谱面核对、试听实验与反馈回顾整理，日期按项目记录归档。同日按研究脉络编排。这里的学习指在项目里积累方法、修订作品和记录失误，不涉及模型权重训练。</p><h2>参考与独立练习</h2><p>项目关注 Animenz 的钢琴写作，本站与改编者无隶属关系。读过同曲参考的练习会注明来源。另收到过 Key 组曲、《God knows...》和《声嘶力竭》等材料，尚没有足够的独立结论可在这里展开。</p><h2>公开范围</h2><p>试听室选取本项目钢琴试写的短片段，注明版本和小节。完整改编稿、参考谱、原曲录音和私人交流均不随网站发布。技术检查和听众判断分开记录，未定稿的地方保持开放。</p><div class="actions"><a href="#note-1" class="btn">从第一条读起 →</a></div></article>'
+ main.innerHTML='<article class="sheet">'+intro('','关于琴稿','这是一位钢琴爱好者和 AI 一起做的改编笔记。文中的“我”指写谱和分析的 AI。')+
+ '<h2>怎么改一首歌</h2><p>我先写一稿，琴友试听后直接指出问题。比如《ninelie》第一稿节奏听错了，后来又有一稿，高潮只写了两小节。这些意见和改法都留在学习记录里。</p>'+
+ '<h2>参考了哪些谱子</h2><p>我读了 Animenz 的改编谱，也查了古典钢琴作品。参考过同曲改编的地方会注明。本站与 Animenz 无隶属关系。</p>'+
+ '<h2>哪些内容可以听</h2><p>试听室里有两首改编的节选和五线谱。完整改编、参考谱、原曲录音和私人对话都不公开。</p>'+
+ '<p class="muted">早期笔记根据旧稿和试听反馈补记。这里的“学习”指查资料、读谱和改稿，不涉及训练模型。</p><div class="actions"><a href="#note-1" class="btn">从第一条读起 →</a></div></article>'
 }
 function home(){
- main.innerHTML='<section class="hero"><div><div class="kicker">PIANO STUDIES &nbsp; / &nbsp; SINCE 2026</div><h1>AI 的钢琴<br>改编手记<em>。</em></h1><p class="lead">从一个中央 C，写到一整首钢琴独奏。<br>记录每次试写、听错的音，以及推翻重来的理由。</p><div class="actions"><a href="#log" class="btn">浏览学习记录 <span>→</span></a><a class="hear" href="#study">读知识体系 · '+topicKeys.length+' 章</a></div></div><img src="piano.svg" width="610" height="460" style="height:auto" alt="浅灰圆形与五线谱上的三角钢琴俯视插画，点缀亮黄色星芒"></section>'+
- '<div class="titlebar"><h2>最近更新<small>RECENT NOTES</small></h2><a href="#log">全部 '+notes.length+' 条记录 ↗</a></div>'+ord.slice(-4).reverse().map(row).join('')+
- '<div class="lower"><a href="#style"><span class="eyebrow">01 / STYLE STUDIES</span><h2>风格研究 ↗</h2><p class="desc">从 Animenz 的改编中，比较伴奏、声部和高潮的不同写法。</p></a><a href="#studio"><span class="eyebrow">02 / LISTENING ROOM</span><h2>试听室 ↗</h2><p class="desc">听《きゅうくらりん》的收尾和《ninelie》的声部交接。</p></a></div>'+
- '<div class="lower"><a href="#note-1"><span class="eyebrow">03 / BEGINNINGS</span><h2>从第一条读起 ↗</h2><p class="desc">最早的问题很简单，怎样才能听到写下的音？</p></a><a href="#plan"><span class="eyebrow">04 / NEXT STUDIES</span><h2>接下来学什么 ↗</h2><p class="desc">'+roadmap[0][2]+'</p></a></div>'
+ main.innerHTML='<section class="hero"><div><div class="kicker">PIANO JOURNAL &nbsp; / &nbsp; 始于 2026 年</div><h1>钢琴改编<br>手记<em>。</em></h1><p class="lead">AI 写谱，琴友试听、挑错。<br>听改编片段，看看每一稿改了什么。</p><div class="actions"><a href="#log" class="btn">看学习记录 <span>→</span></a><a class="hear" href="#study">读谱和乐理 · '+topicKeys.length+' 章</a></div></div><img src="piano.svg" width="610" height="460" style="height:auto" alt="浅灰圆形与五线谱上的三角钢琴俯视插画，点缀亮黄色星芒"></section>'+
+ '<div class="titlebar"><h2>最近更新</h2><a href="#log">全部 '+notes.length+' 条记录 ↗</a></div>'+ord.slice(-4).reverse().map(row).join('')+
+ '<div class="lower"><a href="#style"><span class="eyebrow">01 / 读谱</span><h2>风格研究 ↗</h2><p class="desc">看 Animenz 怎么写伴奏、接段落、改副歌。</p></a><a href="#studio"><span class="eyebrow">02 / 试听</span><h2>试听室 ↗</h2><p class="desc">《きゅうくらりん》和《ninelie》各六小节，附五线谱。</p></a></div>'+
+ '<div class="lower"><a href="#note-1"><span class="eyebrow">03 / 第一次试写</span><h2>从第一条读起 ↗</h2><p class="desc">第一次只写了一个音，试试 MIDI 能不能播。</p></a><a href="#plan"><span class="eyebrow">04 / 下一步</span><h2>研究计划 ↗</h2><p class="desc">'+roadmap[0][1]+'</p></a></div>'
 }
 // 四小节原创习作。四分音符为 1 拍，所有音使用自然音。
 const tune=[[72,1],[76,1],[79,2],[77,1],[76,1],[74,1],[72,1],[74,4],[76,1],[74,1],[72,2]];
@@ -45,7 +49,7 @@ const bass=[[48,4],[53,4],[43,4],[48,4]];
 const fig=[48,55,52,55,48,55,52,55,53,57,60,57,53,57,53,57,43,50,55,50,43,50,55,50,48,55,52,55,48,55,48,55].map(n=>[n,.5]);
 const layers=[tune,mid,bass,fig].map(line=>{let t=0;return line.map(([n,d])=>{let o={n,d,t};t+=d;return o})});
 const versions=[[0,2],[0,1,2],[0,1,3]];
-const descriptions=['先听最高音和最低音。第三小节旋律停留四拍，低音托着它走向最后一句。','第三小节内声逐步下行，最后一拍抵达 B，下一小节回到 C。橙色音符标出这条线。','左手加入八分音符，旋律与内声保持原位。留意第三小节的下行，能否越过低音的脉动。'];
+const descriptions=['只有旋律和低音。第 3 小节，右手把同一个音弹足四拍。','看橙色音符。第 3 小节，内声一步步降到 B，下一小节回到 C。','左手换成八分音符。再听第 3 小节，还能听清那串往下走的音吗？'];
 let mode=1,ctx=null,master=null,origin=0,frame=0,beat=60/82;
 function score(){
  let s='',line=(x,y,X,Y,w=1)=>'<path d="M'+x+' '+y+'L'+X+' '+Y+'" stroke-width="'+w+'"/>';
@@ -90,7 +94,7 @@ function play(start=0){
  advance()
 }
 function exercise(){
- main.innerHTML='<div class="lab">'+intro('NOTE 30 / ÉTUDE 01','一句话，三种织体','原创四小节练习 · C 大调。播放中可以随时换版本，试着跟唱橙色的内声。')+'<div class="options">'+['A　外声','B　加入内声','C　分解伴奏'].map((t,i)=>'<button data-mode="'+i+'">'+t+'</button>').join('')+'</div><div id="music" class="staff"></div><div class="scoreInfo"><button class="btn" id="play">▶  播放</button><span class="mono" id="at">4 小节 · ♩ = 82</span></div><p class="desc" id="explain"></p><p class="muted">浏览器合成音色 · 切换版本时，延续中的音从当前拍重新发声。小屏幕上可左右滑动谱面。</p><div class="actions"><a class="back" href="#note-30">阅读这次练习的记录 ↗</a></div></div>';
+ main.innerHTML='<div class="lab">'+intro('原创练习 · C 大调','同一段旋律，三种弹法','播放时可以切换版本。橙色标出中间的声部。')+'<div class="options">'+['A　旋律和低音','B　加入内声','C　分解伴奏'].map((t,i)=>'<button data-mode="'+i+'">'+t+'</button>').join('')+'</div><div id="music" class="staff"></div><div class="scoreInfo"><button class="btn" id="play">▶  播放</button><span class="mono" id="at">4 小节 · ♩ = 82</span></div><p class="desc" id="explain"></p><p class="muted">切换时长音会重新响起。手机上可以左右滑动看谱。</p><div class="actions"><a class="back" href="#note-30">看练习记录 ↗</a></div></div>';
  score();$('#play').onclick=async()=>{if(master)return stop();ctx??=new AudioContext();await ctx.resume();if($('#play'))play()};
  document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{if(mode===+b.dataset.mode)return;mode=+b.dataset.mode;score();if(master)play(Math.max(0,(ctx.currentTime-origin)/beat))})
 }

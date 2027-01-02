@@ -3,20 +3,20 @@ const bridgeTimes=[0,1.48148,2.91005,4.3054,5.76882,7.11713,8.49644,9.92501,11.5
 const bridgeSheets=[{"key":"bridge/0","width":6679,"height":1653,"cuts":[59.894,55.776,56.323,55.605]},{"key":"bridge/1","width":6679,"height":1703,"cuts":[59.894,55.776,56.323,56.53]},{"key":"bridge/2","width":6679,"height":1541,"cuts":[60.865,55.776,58.15,57.71]},{"key":"bridge/3","width":6679,"height":1435,"cuts":[60.435,54.636,58.15,57.495]},{"key":"bridge/4","width":6679,"height":1713,"cuts":[60.865,57.606,57.387,59.557]},{"key":"bridge/5","width":6679,"height":1672,"cuts":[58.356,54.636,54.636,57.68]},{"key":"bridge/6","width":6679,"height":1653,"cuts":[59.894,55.776,56.323,56.53]},{"key":"bridge/7","width":6679,"height":1854,"cuts":[59.736,56.916,57.087,60.102]},{"key":"bridge/8","width":6679,"height":1653,"cuts":[59.894,55.776,54.636,57.68]},{"key":"bridge/9","width":6679,"height":1653,"cuts":[59.894,53.608,54.636,57.68]}];
 const bridgeStudies=[
  ['A','分解十度','左手从低音走到十度，再折回中间。听第 1、2 小节，低音从 D 下到 C♯ 时，最高处的 A 留了下来。'],
- ['B','跳音短答','低音落下，短和弦隔一会儿才回话。第 4 小节上方的长音结束时，左手先接一句，句尾又空出半拍。'],
+ ['B','跳音短答','低音和短和弦之间有停顿。第 4 小节，右手的长音结束后，左手接着弹，最后空半拍。'],
  ['C','持续低音','前六小节反复回到低音 D，上方和弦继续换。到第 7 小节，低音终于离开 D，转向 E 和 A。'],
  ['D','低音对唱','第一句右手往高处去，低声部从 D 一路下到 F♯。第 4 小节右手停住后，听左手如何用两个短音接回上方。'],
- ['E','横向重音','把六个八分音符分别分成两组和三组。左手在第 1、3、5 个八分音符上落下，右手保留原来的两大拍。第 7 小节两手重新靠拢。'],
- ['F','长线分解','前两小节左手冲到高点又折回。第 3 小节把最高音推迟，让两手在第二大拍里一起抵达高处。末小节只走半程，给收尾留一点时间。'],
+ ['E','左手数三拍','左手把六个八分音符分成三组，重音在第 1、3、5 个音上。右手仍旧分两组。第 7 小节两手的重音重新对齐。'],
+ ['F','连续琶音','前两小节左手冲到高点又折回。第 3 小节把最高音推迟，让两手在第二大拍里一起抵达高处。末小节只走半程，给收尾留一点时间。'],
  ['G','六度回应','左手先交代低音，再用成对的音接唱。第 5 小节上方的主旋律回落，下面的六度也随它折返。注意两条线是否太近。'],
  ['H','低八度与切分','前三小节低八度逐级下移。第 3 小节把和弦提早到第二大拍之前，越过拍点再松开。可以和 B 的跳音比较同一处。'],
- ['Ⅰ','直接切换','前四小节用 B 的短答，后四小节用 F 的连续分解。第 4 小节最后的空隙把第 5 小节的低音单独衬出来。'],
+ ['Ⅰ','直接切换','前四小节用 B 的短答，后四小节用 F 的连续分解。第 4 小节末尾停一下，第 5 小节的低音就很突出。'],
  ['Ⅱ','提前铺垫','第 3 小节末尾先放入两个十六分音符。第 4 小节保留短和弦，随后让单音向下走，接到第 5 小节的低音 G。']
 ];
 function bridgeLab(){
  main.innerHTML=`<div class="bridge-lab">
  <a href="#note-45" class="back">← 学习记录 45</a>
- ${intro('PIANO STUDY / 01','过桥','原创八小节 · D 大调 · 6/8 拍。右手旋律不变，换一种左手，听同一句话怎样改变语气。')}
+ ${intro('原创练习 · D 大调 · 6/8 拍','过桥','右手八小节不变。A 到 H 换左手伴奏，最后两版比较怎么从跳音接到琶音。')}
  <div class="bridge-choices" aria-label="伴奏版本">${bridgeStudies.map(([no,title],i)=>`<button type="button" data-take="${i}" aria-pressed="false"><b>${no}</b>${title}</button>`).join('')}</div>
  <section class="clip bridge-panel">
  <div class="bridge-head"><h2></h2><p></p></div>
@@ -26,7 +26,7 @@ function bridgeLab(){
  <div class="credit"><span>钢琴采样回放 · 原创练习</span><a download class="bridge-midi">MIDI ↓</a><a download class="bridge-xml">MusicXML ↓</a></div>
  <small role="status"></small>
  </section>
- <div class="bridge-reading"><h2>只改两小节，听接缝</h2><p>先选「直接切换」，点「从第 3 小节听」。接着用「提前铺垫」从同一处再听一次。两版第 1–2 和第 5–8 小节都相同。想让第 5 小节另起一句，听前面的空隙能否让低音站稳。想让它接着上一句走，听下行音是否把你带到了这个低音。</p>
+ <div class="bridge-reading"><h2>比较第 3、4 小节</h2><p>从第 3 小节听最后两版。第一版在第 5 小节前停了一下，第二版用一串下行音接过去。其他六小节相同。</p>
  <a href="#note-45">试写记录 ↗</a><a href="#note-46">为什么保留两版 ↗</a><a href="#style-bass">伴奏的切换时机 ↗</a></div>
  </div>`;
  const el=main.querySelector('.bridge-lab'),a=el.querySelector('audio'),panel=el.querySelector('.bridge-panel'),repeat=el.querySelector('.repeat'),msg=el.querySelector('[role=status]');
